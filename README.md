@@ -1,4 +1,11 @@
 # takens-rs
 
-A Rust SDK To Generate Recurrence Plots to Train 
-Variational AutoEncoders with High Frequency Financial Data.
+A Rust SDK To Generate Recurrence Plots from High Frequency Financial Data.
+
+# Recurrence plot
+
+This is
+
+# License
+
+APACHE

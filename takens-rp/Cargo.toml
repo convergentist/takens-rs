@@ -1,0 +1,80 @@
+[package]
+name = "takens_rp"
+version = "0.0.10"
+edition = "2024"
+rust-version = "1.85.0"
+description = "Recurrence Plots Generation from High Frequency Financial Data"
+documentation = "https://docs.rs/takens_rp/"
+readme = "README.md"
+repository = "https://github.com/convergetist/takens-rp"
+license = "Apache-2.0"
+keywords = ["framework", "machine-learning", "math", "trading"]
+categories = ["data-structures", "development-tools", "finance"]
+include = [
+  "Cargo.toml",
+  "README.md",
+  "examples/**/*",
+  "katex-header.html",
+  "src/**/*",
+  "tests/**/*",
+]
+publish = false
+
+[package.metadata.docs.rs]
+rustdoc-args = ["--html-in-header", "katex-header.html", "--cfg", "docsrs"]
+features = ["parquet"]
+
+[lib]
+name = "takens_rp"
+path = "src/lib.rs"
+
+# ── examples ──
+
+[[example]]
+name = "market_load"
+path = "examples/market_sync/market_load.rs"
+
+# ── tests ──
+
+[[test]]
+name = "test_bybit_orderbook_responses"
+path = "tests/sources/bybit/order_books/test_orderbook_responses.rs"
+
+[dependencies]
+anyhow = { version = "1.0" }
+arrow = { version = "57.2", optional = true }
+async-rate-limiter = { version = "1.0", features = ["rt-tokio"] }
+async-trait = { version = "0.1" }
+chrono = { version = "0.4", features = ["serde"] }
+clap = { workspace = true }
+hex = { version = "0.4" }
+hmac = { version = "0.12" }
+parquet = { version = "57.2", optional = true }
+rand = { workspace = true }
+rust_decimal = { workspace = true }
+thiserror = { workspace = true }
+tokio = { workspace = true }
+tokio-tungstenite = { version = "0.21", features = ["native-tls"] }
+toml = { workspace = true }
+
+[dev-dependencies]
+async-rate-limiter = { version = "1.0", features = ["rt-tokio"] }
+async-trait = { version = "0.1" }
+futures-util = "0.3"
+tempfile = "3"
+tokio = { workspace = true }
+tokio-tungstenite = "0.21"
+
+[features]
+default = []
+parquet = ["dep:arrow", "dep:parquet"]
+
+[lints.rust]
+trivial_casts = "warn"
+trivial_numeric_casts = "warn"
+unexpected_cfgs = { level = "warn", check-cfg = ["cfg(nightly)"] }
+unreachable_code = "deny"
+unreachable_patterns = "deny"
+unsafe_code = "forbid"
+unused_extern_crates = "allow"
+unused_variables = "warn"

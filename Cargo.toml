@@ -2,7 +2,6 @@
 resolver = "2"
 members = [
   "taken-rp",
-  "taken-vae",
   "taken-rs",
 ]
 default-members = [
@@ -27,13 +26,11 @@ include = ["katex-header.html"]
 # --- Inner-project Dependencies --- #
 
 taken_rp = { path = "./taken-rp", version = "0.0.10" }
-taken_vae = { path = "./taken-vae", version = "0.0.10" }
 taken_rs = { path = "./taken-rs", version = "0.0.10" }
 
 # --- Outer-project dependencies --- #
 
 atelier_data = { version = "0.0.15", features = ["parquet"] }
-atelier_quant = { version = "0.0.12" }
 
 # --- General Workspace Dependencies --- #
 clap = { version = "4.5", features = ["derive"] }
