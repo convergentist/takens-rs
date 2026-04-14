@@ -24,9 +24,9 @@ publish = true
 rustdoc-args = ["--html-in-header", "katex-header.html", "--cfg", "docsrs"]
 features = ["parquet"]
 
-[lib]
+[[bin]]
 name = "takens_rs"
-path = "src/lib.rs"
+path = "src/bin/takens_rs.rs"
 
 # ── examples ──
 
@@ -42,32 +42,15 @@ path = "tests/order_books/test_orderbook_rep.rs"
 
 [dependencies]
 anyhow = { version = "1.0" }
-arrow = { version = "57.2", optional = true }
-async-rate-limiter = { version = "1.0", features = ["rt-tokio"] }
-async-trait = { version = "0.1" }
-chrono = { version = "0.4", features = ["serde"] }
 clap = { workspace = true }
-hex = { version = "0.4" }
-hmac = { version = "0.12" }
-parquet = { version = "57.2", optional = true }
-rand = { workspace = true }
-rust_decimal = { workspace = true }
-thiserror = { workspace = true }
-tokio = { workspace = true }
-tokio-tungstenite = { version = "0.21", features = ["native-tls"] }
-toml = { workspace = true }
+takens_rp = { workspace = true, features = ["parquet"] }
 
 [dev-dependencies]
-async-rate-limiter = { version = "1.0", features = ["rt-tokio"] }
-async-trait = { version = "0.1" }
-futures-util = "0.3"
 tempfile = "3"
-tokio = { workspace = true }
-tokio-tungstenite = "0.21"
 
 [features]
 default = []
-parquet = ["dep:arrow", "dep:parquet"]
+parquet = ["takens_rp/parquet"]
 
 [lints.rust]
 trivial_casts = "warn"

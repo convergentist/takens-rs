@@ -1,11 +1,11 @@
 [workspace]
 resolver = "2"
 members = [
-  "taken-rp",
-  "taken-rs",
+  "takens-rp",
+  "takens-rs",
 ]
 default-members = [
-  "taken-rp",
+  "takens-rp",
 ]
 
 [workspace.package]
@@ -25,8 +25,8 @@ include = ["katex-header.html"]
 
 # --- Inner-project Dependencies --- #
 
-taken_rp = { path = "./taken-rp", version = "0.0.10" }
-taken_rs = { path = "./taken-rs", version = "0.0.10" }
+takens_rp = { path = "./takens-rp", version = "0.0.10" }
+takens_rs = { path = "./takens-rs", version = "0.0.10" }
 
 # --- Outer-project dependencies --- #
 
@@ -48,6 +48,8 @@ reqwest = { version = "0.12", features = ["json"] }
 rust_decimal = { version = "1.34", features = ["serde"] }
 serde = { version = "1.0", features = ["derive"] }
 serde_json = { version = "1.0" }
+png = { version = "0.18" }
+rayon = { version = "1.10" }
 thiserror = { version = "1.0.64" }
 tokio = { version = "1", features = ["full"] }
 toml = { version = "0.8" }

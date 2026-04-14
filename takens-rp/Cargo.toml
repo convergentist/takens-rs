@@ -43,27 +43,14 @@ path = "tests/sources/bybit/order_books/test_orderbook_responses.rs"
 [dependencies]
 anyhow = { version = "1.0" }
 arrow = { version = "57.2", optional = true }
-async-rate-limiter = { version = "1.0", features = ["rt-tokio"] }
-async-trait = { version = "0.1" }
-chrono = { version = "0.4", features = ["serde"] }
-clap = { workspace = true }
-hex = { version = "0.4" }
-hmac = { version = "0.12" }
+png = { workspace = true }
+nalgebra = { workspace = true }
 parquet = { version = "57.2", optional = true }
-rand = { workspace = true }
-rust_decimal = { workspace = true }
+rayon = { workspace = true }
 thiserror = { workspace = true }
-tokio = { workspace = true }
-tokio-tungstenite = { version = "0.21", features = ["native-tls"] }
-toml = { workspace = true }
 
 [dev-dependencies]
-async-rate-limiter = { version = "1.0", features = ["rt-tokio"] }
-async-trait = { version = "0.1" }
-futures-util = "0.3"
 tempfile = "3"
-tokio = { workspace = true }
-tokio-tungstenite = "0.21"
 
 [features]
 default = []
