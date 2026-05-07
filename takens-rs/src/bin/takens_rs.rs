@@ -32,8 +32,9 @@ struct Cli {
     output: Option<PathBuf>,
 
     /// Number of price levels per side (k). The vector dimension is 2k
-    /// per subspace.
-    #[arg(short = 'k', long, default_value_t = 20)]
+    /// per subspace. Locked Stage-1 default is 25 (state vector ℝ^50)
+    /// per `engineering_proposal.md` Part I.
+    #[arg(short = 'k', long, default_value_t = takens_rp::represent::K_BINS_PER_SIDE)]
     depth: usize,
 
     /// Subspace weighting α ∈ [0, 1].

@@ -166,7 +166,10 @@ pub struct RpConfig {
 impl Default for RpConfig {
     fn default() -> Self {
         Self {
-            depth: 20,
+            // Locked Stage-1 decision (engineering_proposal.md Part I):
+            // K = 25 bins per side, state vector x_t ∈ ℝ^50. The canonical
+            // constant lives in `crate::represent::K_BINS_PER_SIDE`.
+            depth: crate::represent::K_BINS_PER_SIDE,
             alpha: 0.5,
         }
     }
@@ -276,7 +279,9 @@ mod tests {
     #[test]
     fn rp_config_default() {
         let cfg = RpConfig::default();
-        assert_eq!(cfg.depth, 20);
+        // Locked Stage-1 default per engineering_proposal.md Part I.
+        assert_eq!(cfg.depth, crate::represent::K_BINS_PER_SIDE);
+        assert_eq!(cfg.depth, 25);
         assert!((cfg.alpha - 0.5).abs() < f64::EPSILON);
     }
 
