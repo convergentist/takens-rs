@@ -114,3 +114,224 @@ pub fn reconstruct(batches: &[DeltaBatch], depth: usize) -> Result<Vec<LobSnapsh
 
     Ok(snapshots)
 }
+
+// ── Tests ──────────────────────────────────────────────────────────────────
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+    use crate::types::{DeltaBatch, DeltaRow, Side};
+
+    /// Helper: build a DeltaBatch setting all levels for both sides at once.
+    /// `bids` and `asks` are slices of (level, price, size).
+    fn make_batch(
+        ts: u64,
+        bids: &[(usize, f64, f64)],
+        asks: &[(usize, f64, f64)],
+    ) -> DeltaBatch {
+        let mut rows = Vec::new();
+        for &(lvl, price, size) in bids {
+            rows.push(DeltaRow {
+                timestamp_ns: ts,
+                side: Side::Bid,
+                level: lvl,
+                price,
+                size,
+            });
+        }
+        for &(lvl, price, size) in asks {
+            rows.push(DeltaRow {
+                timestamp_ns: ts,
+                side: Side::Ask,
+                level: lvl,
+                price,
+                size,
+            });
+        }
+        DeltaBatch { timestamp_ns: ts, rows }
+    }
+
+    /// Build a minimal valid book with depth=2 on each side.
+    fn valid_book_batch(ts: u64) -> DeltaBatch {
+        make_batch(
+            ts,
+            &[(0, 100.0, 10.0), (1, 99.0, 5.0)],
+            &[(0, 101.0, 8.0), (1, 102.0, 6.0)],
+        )
+    }
+
+    #[test]
+    fn reconstruct_empty_input() {
+        let snaps = reconstruct(&[], 2).unwrap();
+        assert!(snaps.is_empty());
+    }
+
+    #[test]
+    fn insufficient_depth_returns_none() {
+        // Only 1 level per side, but depth=2 required
+        let batch = make_batch(
+            1,
+            &[(0, 100.0, 10.0)],
+            &[(0, 101.0, 8.0)],
+        );
+        let mut acc = BookAccumulator::new(2);
+        assert!(acc.apply(&batch).is_none());
+    }
+
+    #[test]
+    fn valid_book_emits_snapshot() {
+        let batch = valid_book_batch(1);
+        let mut acc = BookAccumulator::new(2);
+        let snap = acc.apply(&batch);
+        assert!(snap.is_some());
+
+        let snap = snap.unwrap();
+        assert_eq!(snap.timestamp_ns, 1);
+        assert_eq!(snap.bids.len(), 2);
+        assert_eq!(snap.asks.len(), 2);
+    }
+
+    #[test]
+    fn mid_price_calculation() {
+        let batch = valid_book_batch(1);
+        let mut acc = BookAccumulator::new(2);
+        let snap = acc.apply(&batch).unwrap();
+        // best_bid=100, best_ask=101 → mid=100.5
+        assert!((snap.mid - 100.5).abs() < f64::EPSILON);
+    }
+
+    #[test]
+    fn bids_sorted_descending() {
+        let batch = valid_book_batch(1);
+        let mut acc = BookAccumulator::new(2);
+        let snap = acc.apply(&batch).unwrap();
+        // bids[0] should be best bid (highest price)
+        assert!(snap.bids[0].0 >= snap.bids[1].0);
+    }
+
+    #[test]
+    fn asks_sorted_ascending() {
+        let batch = valid_book_batch(1);
+        let mut acc = BookAccumulator::new(2);
+        let snap = acc.apply(&batch).unwrap();
+        // asks[0] should be best ask (lowest price)
+        assert!(snap.asks[0].0 <= snap.asks[1].0);
+    }
+
+    #[test]
+    fn crossed_book_returns_none() {
+        // best_bid=102 >= best_ask=101 → crossed
+        let batch = make_batch(
+            1,
+            &[(0, 102.0, 10.0), (1, 101.5, 5.0)],
+            &[(0, 101.0, 8.0), (1, 103.0, 6.0)],
+        );
+        let mut acc = BookAccumulator::new(2);
+        assert!(acc.apply(&batch).is_none());
+    }
+
+    #[test]
+    fn locked_book_returns_none() {
+        // best_bid == best_ask → locked (still crossed guard: >=)
+        let batch = make_batch(
+            1,
+            &[(0, 100.0, 10.0), (1, 99.0, 5.0)],
+            &[(0, 100.0, 8.0), (1, 101.0, 6.0)],
+        );
+        let mut acc = BookAccumulator::new(2);
+        assert!(acc.apply(&batch).is_none());
+    }
+
+    #[test]
+    fn level_removal_via_zero_size() {
+        let mut acc = BookAccumulator::new(2);
+
+        // First build a valid book with 3 bid levels
+        let batch1 = make_batch(
+            1,
+            &[(0, 100.0, 10.0), (1, 99.0, 5.0), (2, 98.0, 3.0)],
+            &[(0, 101.0, 8.0), (1, 102.0, 6.0)],
+        );
+        assert!(acc.apply(&batch1).is_some());
+
+        // Remove level 0 bid (size=0) → now only levels 1,2 remain → still valid
+        let batch2 = make_batch(
+            2,
+            &[(0, 100.0, 0.0)],
+            &[],
+        );
+        let snap = acc.apply(&batch2);
+        assert!(snap.is_some());
+        // After removal: bids from levels 1 (99.0) and 2 (98.0)
+        let s = snap.unwrap();
+        assert!((s.bids[0].0 - 99.0).abs() < f64::EPSILON);
+    }
+
+    #[test]
+    fn level_removal_causes_insufficient_depth() {
+        let mut acc = BookAccumulator::new(2);
+
+        // Exactly 2 levels per side
+        let batch1 = valid_book_batch(1);
+        assert!(acc.apply(&batch1).is_some());
+
+        // Remove one bid level → only 1 left → insufficient
+        let batch2 = make_batch(2, &[(1, 99.0, 0.0)], &[]);
+        assert!(acc.apply(&batch2).is_none());
+    }
+
+    #[test]
+    fn accumulator_updates_existing_levels() {
+        let mut acc = BookAccumulator::new(2);
+
+        let batch1 = valid_book_batch(1);
+        acc.apply(&batch1);
+
+        // Update bid level 0 price
+        let batch2 = make_batch(2, &[(0, 100.5, 15.0)], &[]);
+        let snap = acc.apply(&batch2).unwrap();
+        // best bid should now be 100.5
+        assert!((snap.bids[0].0 - 100.5).abs() < f64::EPSILON);
+    }
+
+    #[test]
+    fn reconstruct_multiple_batches() {
+        let batches = vec![
+            valid_book_batch(1),
+            make_batch(2, &[(0, 100.2, 12.0)], &[]), // update
+            make_batch(3, &[(0, 100.3, 11.0)], &[]), // update
+        ];
+        let snaps = reconstruct(&batches, 2).unwrap();
+        assert_eq!(snaps.len(), 3);
+        assert_eq!(snaps[0].timestamp_ns, 1);
+        assert_eq!(snaps[1].timestamp_ns, 2);
+        assert_eq!(snaps[2].timestamp_ns, 3);
+    }
+
+    #[test]
+    fn reconstruct_skips_invalid_ticks() {
+        let batches = vec![
+            // ts=1: only bids, no asks → skip
+            make_batch(1, &[(0, 100.0, 10.0), (1, 99.0, 5.0)], &[]),
+            // ts=2: full valid book
+            valid_book_batch(2),
+        ];
+        let snaps = reconstruct(&batches, 2).unwrap();
+        assert_eq!(snaps.len(), 1);
+        assert_eq!(snaps[0].timestamp_ns, 2);
+    }
+
+    #[test]
+    fn depth_truncation() {
+        // Provide 4 levels per side, depth=2 → only top 2 used
+        let batch = make_batch(
+            1,
+            &[(0, 100.0, 10.0), (1, 99.0, 5.0), (2, 98.0, 3.0), (3, 97.0, 1.0)],
+            &[(0, 101.0, 8.0), (1, 102.0, 6.0), (2, 103.0, 4.0), (3, 104.0, 2.0)],
+        );
+        let mut acc = BookAccumulator::new(2);
+        let snap = acc.apply(&batch).unwrap();
+        assert_eq!(snap.bids.len(), 2);
+        assert_eq!(snap.asks.len(), 2);
+    }
+}

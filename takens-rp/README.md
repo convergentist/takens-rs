@@ -1,6 +1,6 @@
 # takens-rp
 
-# Recurrence plot
+# RQA
 
-# Orderbook Data
+Standard RQA metrics from a Binary Recurrence Matrix.
 

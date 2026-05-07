@@ -13,6 +13,7 @@ categories = ["data-structures", "development-tools", "finance"]
 include = [
   "Cargo.toml",
   "README.md",
+  "benches/**/*",
   "examples/**/*",
   "katex-header.html",
   "src/**/*",
@@ -28,17 +29,11 @@ features = ["parquet"]
 name = "takens_rp"
 path = "src/lib.rs"
 
-# ── examples ──
-
-[[example]]
-name = "market_load"
-path = "examples/market_sync/market_load.rs"
-
 # ── tests ──
 
 [[test]]
-name = "test_bybit_orderbook_responses"
-path = "tests/sources/bybit/order_books/test_orderbook_responses.rs"
+name = "integration_pipeline"
+path = "tests/integration_pipeline.rs"
 
 [dependencies]
 anyhow = { version = "1.0" }
@@ -50,7 +45,14 @@ rayon = { workspace = true }
 thiserror = { workspace = true }
 
 [dev-dependencies]
+criterion = { workspace = true }
 tempfile = "3"
+
+# ── benchmarks ──
+
+[[bench]]
+name = "pipeline"
+harness = false
 
 [features]
 default = []
