@@ -97,6 +97,80 @@ pub fn render_binary(rm: &RecurrenceMatrix, path: &Path) -> Result<()> {
     Ok(())
 }
 
+/// Render a grid of normalized DPs as a single PNG sanity-check
+/// mosaic (`engineering_proposal.md` Stage-2 exit gate).
+///
+/// `tiles` must contain exactly `cols * rows` items, each a square
+/// `Array2<f32>` with values in `[-1, 1]`. Empty tiles can be passed
+/// as zero-filled arrays to fill incomplete grids. Each tile is
+/// rendered with its own min/max → `[0, 255]` mapping; the function
+/// adds a 1-pixel separator between tiles for readability.
+pub fn render_grid_normalized(
+    tiles: &[ndarray::Array2<f32>],
+    cols: usize,
+    rows: usize,
+    path: &Path,
+) -> Result<()> {
+    if tiles.is_empty() {
+        return Err(PipelineError::Plot("no tiles to render".into()));
+    }
+    if tiles.len() != cols * rows {
+        return Err(PipelineError::Plot(format!(
+            "render_grid_normalized: expected {cols}*{rows}={n} tiles, got {got}",
+            n = cols * rows,
+            got = tiles.len(),
+        )));
+    }
+
+    let tile_h = tiles[0].nrows();
+    let tile_w = tiles[0].ncols();
+    for (i, t) in tiles.iter().enumerate() {
+        if t.nrows() != tile_h || t.ncols() != tile_w {
+            return Err(PipelineError::Plot(format!(
+                "tile {i} has shape {}x{}, expected {tile_h}x{tile_w}",
+                t.nrows(),
+                t.ncols(),
+            )));
+        }
+    }
+
+    // Output canvas size with 1-px separators.
+    let canvas_w = cols * tile_w + (cols - 1);
+    let canvas_h = rows * tile_h + (rows - 1);
+    let mut canvas = vec![128_u8; canvas_w * canvas_h]; // gray separators
+
+    for (idx, tile) in tiles.iter().enumerate() {
+        let r = idx / cols;
+        let c = idx % cols;
+        let row_off = r * (tile_h + 1);
+        let col_off = c * (tile_w + 1);
+
+        for y in 0..tile_h {
+            for x in 0..tile_w {
+                // Map [-1, 1] → [0, 255], clamping out-of-range values.
+                let v = tile[(y, x)];
+                let scaled = ((v + 1.0) * 127.5).clamp(0.0, 255.0);
+                let dst = (row_off + y) * canvas_w + (col_off + x);
+                canvas[dst] = scaled as u8;
+            }
+        }
+    }
+
+    let file = File::create(path)
+        .map_err(|e| PipelineError::Plot(format!("cannot create {}: {e}", path.display())))?;
+    let w = BufWriter::new(file);
+    let mut encoder = png::Encoder::new(w, canvas_w as u32, canvas_h as u32);
+    encoder.set_color(png::ColorType::Grayscale);
+    encoder.set_depth(png::BitDepth::Eight);
+    let mut writer = encoder
+        .write_header()
+        .map_err(|e| PipelineError::Plot(format!("png header: {e}")))?;
+    writer
+        .write_image_data(&canvas)
+        .map_err(|e| PipelineError::Plot(format!("png data: {e}")))?;
+    Ok(())
+}
+
 // ── Tests ──────────────────────────────────────────────────────────────────
 
 #[cfg(test)]

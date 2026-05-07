@@ -35,17 +35,29 @@ path = "src/lib.rs"
 name = "integration_pipeline"
 path = "tests/integration_pipeline.rs"
 
+[[test]]
+name = "resample_dp_reference"
+path = "tests/resample_dp_reference.rs"
+
+[[test]]
+name = "rqa_reference"
+path = "tests/rqa_reference.rs"
+
 [dependencies]
 anyhow = { version = "1.0" }
 arrow = { version = "57.2", optional = true }
 png = { workspace = true }
 nalgebra = { workspace = true }
+ndarray = { workspace = true }
 parquet = { version = "57.2", optional = true }
 rayon = { workspace = true }
+serde = { workspace = true }
 thiserror = { workspace = true }
 
 [dev-dependencies]
 criterion = { workspace = true }
+serde = { workspace = true }
+serde_json = { workspace = true }
 tempfile = "3"
 
 # ── benchmarks ──

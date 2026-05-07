@@ -22,6 +22,7 @@ pub mod error;
 #[cfg(feature = "parquet")]
 pub mod ingest;
 pub mod plot;
+pub mod recurrence;
 pub mod represent;
 pub mod rqa;
 pub mod types;

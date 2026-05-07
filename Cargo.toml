@@ -3,6 +3,7 @@ resolver = "2"
 members = [
   "takens-rp",
   "takens-rs",
+  "takens-stats",
 ]
 default-members = [
   "takens-rp",
@@ -27,6 +28,7 @@ include = ["katex-header.html"]
 
 takens_rp = { path = "./takens-rp", version = "0.0.10" }
 takens_rs = { path = "./takens-rs", version = "0.0.10" }
+takens_stats = { path = "./takens-stats", version = "0.1.0" }
 
 # --- Outer-project dependencies --- #
 
@@ -41,7 +43,9 @@ human_bytes = { version = "0.4.1" }
 memuse = { version = "0.2.0" }
 nalgebra = { version = "0.33" }
 nalgebra-sparse = { version = "0.10" }
+ndarray = { version = "0.16" }
 num-traits = { version = "0.2" }
+rmp-serde = { version = "1.3" }
 rand = { version = "0.9.0" }
 rand_distr = { version = "0.5.0" }
 reqwest = { version = "0.12", features = ["json"] }
