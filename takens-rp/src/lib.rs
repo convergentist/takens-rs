@@ -16,6 +16,7 @@
 //! 6. **Plot** (`plot`) — distance matrix → grayscale PNG, or binary RP → B/W PNG.
 
 pub mod book;
+pub mod bucketer;
 pub mod distance;
 pub mod error;
 #[cfg(feature = "parquet")]
@@ -24,6 +25,7 @@ pub mod plot;
 pub mod represent;
 pub mod rqa;
 pub mod types;
+pub mod window;
 
 // Re-export the public API at crate root for ergonomic imports.
 pub use error::{PipelineError, Result};
@@ -32,3 +34,4 @@ pub use types::{
     DeltaBatch, DeltaRow, DistanceMatrix, LobSnapshot, LobVector, RecurrenceMatrix, RpConfig,
     Side,
 };
+pub use window::{WINDOW_NS, WindowBaseline, WindowBoundaryDetector, WindowId, WindowMarker};

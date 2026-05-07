@@ -2,6 +2,21 @@
 //!
 //! Reads a long-format parquet file of LOB delta updates and groups rows
 //! into [`DeltaBatch`]es keyed by `timestamp_ns`.
+//!
+//! ## Locked Stage-1 design (`engineering_proposal.md` Part I)
+//!
+//! - **60-minute parquet windows** (R4.1). The constant
+//!   [`crate::window::WINDOW_NS`] is the canonical width; bucketers
+//!   must close early at every multiple of `WINDOW_NS` from epoch and
+//!   set `truncated_at_window_boundary: true`.
+//! - The high-level entry point is [`read_deltas_with_windows`], which
+//!   returns `(DeltaBatch, WindowMarker)` pairs so downstream code can
+//!   detect 60-minute boundaries without re-implementing the math.
+//! - Per-window baselines `(total_bid_vol_first, total_ask_vol_first)`
+//!   are persisted by the bucketer/window machinery (see
+//!   [`crate::window::WindowBaseline`]); they are *not* persisted by
+//!   [`read_deltas`] itself because at parquet-read time we don't yet
+//!   have reconstructed snapshots.
 
 #[cfg(feature = "parquet")]
 mod imp {
@@ -13,6 +28,7 @@ mod imp {
 
     use crate::error::{PipelineError, Result};
     use crate::types::{DeltaBatch, DeltaRow, Side};
+    use crate::window::{WindowBoundaryDetector, WindowMarker};
 
     /// Read the parquet file at `path` and return a time-sorted sequence of
     /// [`DeltaBatch`]es.
@@ -52,6 +68,29 @@ mod imp {
         // Group into batches.
         let batches = group_into_batches(rows);
         Ok(batches)
+    }
+
+    /// Read the parquet file and return the delta batches *paired with*
+    /// their parquet-window markers (Stage-1 R4.1).
+    ///
+    /// The marker tells the downstream consumer (typically a bucketer)
+    /// when a 60-minute window opens, stays the same, or rolls over.
+    /// Bucketers should close any in-flight bucket whenever a
+    /// [`WindowMarker::Boundary`] arrives and tag it
+    /// `truncated_at_window_boundary: true`.
+    pub fn read_deltas_with_windows(
+        path: &Path,
+    ) -> Result<Vec<(WindowMarker, DeltaBatch)>> {
+        let batches = read_deltas(path)?;
+        let mut det = WindowBoundaryDetector::new();
+        let annotated = batches
+            .into_iter()
+            .map(|b| {
+                let m = det.observe(b.timestamp_ns);
+                (m, b)
+            })
+            .collect();
+        Ok(annotated)
     }
 
     /// Extract [`DeltaRow`]s from a single Arrow [`RecordBatch`].
@@ -146,4 +185,4 @@ mod imp {
 }
 
 #[cfg(feature = "parquet")]
-pub use imp::read_deltas;
+pub use imp::{read_deltas, read_deltas_with_windows};
