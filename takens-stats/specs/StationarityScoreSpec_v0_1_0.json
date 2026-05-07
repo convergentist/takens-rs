@@ -1,0 +1,14 @@
+{
+  "version": "v0.1.0",
+  "description": "Stage-1 stationarity score per engineering_proposal.md Part I. Components: 0.4·KS + 0.3·hierarchical + 0.3·Hill, rank-normalised within (clock, scalar). Trading sessions are 8-hour fixed shifts (Asia/EU/US). Hill estimator k = floor(0.1·n), min N = 200.",
+  "weights": {
+    "ks": 0.4,
+    "hierarchical": 0.3,
+    "hill": 0.3
+  },
+  "rank_normalisation_policy": "within_clock_scalar_v1",
+  "hill_k_fraction": 0.1,
+  "hill_min_n": 200,
+  "ks_bootstrap_b": 1000,
+  "session_window_ns": 28800000000000
+}

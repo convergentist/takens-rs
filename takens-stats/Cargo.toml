@@ -1,0 +1,28 @@
+[package]
+name = "takens_stats"
+version = "0.1.0"
+edition = "2024"
+rust-version = "1.85.0"
+description = "Stage-1 statistics for the HFT-RP-WGAN pipeline (NeurIPS 2026): KS, hierarchical variance, Hill estimator + Stationarity Score"
+license = "Apache-2.0"
+publish = false
+
+[lib]
+name = "takens_stats"
+path = "src/lib.rs"
+
+[dependencies]
+nalgebra = { workspace = true }
+rayon = { workspace = true }
+serde = { workspace = true }
+serde_json = { workspace = true }
+thiserror = { workspace = true }
+
+[dev-dependencies]
+tempfile = "3"
+
+[lints.rust]
+unsafe_code = "forbid"
+unused_variables = "warn"
+trivial_casts = "warn"
+trivial_numeric_casts = "warn"
