@@ -142,7 +142,9 @@ takens_rs \
 
 ### Info-time clock — one RP per posted-volume threshold
 
-Closes a bucket once the cumulative change in posted volume across the orderbook (sum of `|Δ(total_bid_vol + total_ask_vol)|` between consecutive snapshots) reaches `--volume-threshold`. This is the **orderbook-derived** posted-volume clock — it captures liquidity churn, not executed trades. Threshold units match the parquet `size` column; tune so the median bucket duration lands in your target band (Stage-1 target is `[30 s, 120 s]`; see `takens_rp::bucketer::calibrate_info_time_threshold`).
+Closes a bucket once the cumulative change in posted volume across the orderbook (sum of `|Δ(total_bid_vol + total_ask_vol)|` between consecutive snapshots) reaches `--volume-threshold`. This is the **orderbook-derived** posted-volume clock — it captures liquidity churn, not executed trades. Threshold units match the parquet `size` column.
+
+The threshold is venue-dependent (Binance ≫ Kraken on the same pair), so the recommended path is to derive it from the input itself with `--calibrate-info-time`, which targets median bucket duration in the locked Stage-1 band `[30 s, 120 s]`:
 
 ```bash
 takens_rs \
@@ -151,9 +153,11 @@ takens_rs \
   -k 20 \
   -a 0.5 \
   --clock info-time \
-  --volume-threshold 1500.0 \
+  --calibrate-info-time \
   --min-window-snapshots 50
 ```
+
+For reproducible pinned runs you can still pass a fixed `--volume-threshold V` instead (the two flags are mutually exclusive).
 
 ### CLI flags
 
@@ -168,6 +172,7 @@ takens_rs \
 | `--window-secs` | 60 (physical) | Physical-clock window width in seconds |
 | `--event-n` | 64 (event) | Event-clock snapshot count `N` |
 | `--volume-threshold` | required (info-time) | Info-time cumulative posted-volume threshold |
+| `--calibrate-info-time` | off | When `--clock info-time`, derive the threshold from the input via `calibrate_info_time_threshold` (target median bucket duration ∈ [30s, 120s], 32 bisection iters). Mutex with `--volume-threshold`. |
 | `--min-window-snapshots` | 50 | Drop buckets with fewer valid snapshots than this |
 
 For backward compatibility, passing `--window-secs <N>` without `--clock` is interpreted as `--clock physical --window-secs <N>`.

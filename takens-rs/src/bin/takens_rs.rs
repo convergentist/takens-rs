@@ -26,7 +26,7 @@ use clap::{Parser, ValueEnum};
 use takens_rp::book;
 use takens_rp::bucketer::{
     self, Bucket, Bucketer, Clock, EventBucketer, InfoTimeBucketer, PhysicalBucketer,
-    DEFAULT_EVENT_N,
+    calibrate_info_time_threshold, DEFAULT_EVENT_N,
 };
 use takens_rp::distance;
 use takens_rp::ingest;
@@ -87,11 +87,21 @@ struct Cli {
     event_n: usize,
 
     /// Info-time cumulative posted-volume threshold (used when
-    /// `--clock info-time`, required). Units match the parquet `size`
-    /// column. A bucket closes once `Σ|Δ(total_bid_vol +
-    /// total_ask_vol)|` across snapshots in the bucket reaches V.
+    /// `--clock info-time`, required unless `--calibrate-info-time`
+    /// is set). Units match the parquet `size` column. A bucket
+    /// closes once `Σ|Δ(total_bid_vol + total_ask_vol)|` across
+    /// snapshots in the bucket reaches V.
     #[arg(long)]
     volume_threshold: Option<f64>,
+
+    /// Calibrate `--volume-threshold` from the input parquet itself
+    /// using `takens_rp::bucketer::calibrate_info_time_threshold`.
+    /// Targets median bucket duration in `[30 s, 120 s]` with up to
+    /// 32 bisection iterations (the locked Stage-1 calibration band).
+    /// Mutex with `--volume-threshold`. Only valid when
+    /// `--clock info-time`.
+    #[arg(long, default_value_t = false)]
+    calibrate_info_time: bool,
 
     /// Minimum number of valid snapshots required for a bucket to be
     /// rendered. Applied on top of the library's hard floor of 8
@@ -114,12 +124,18 @@ enum ClockArg {
 }
 
 /// Resolved bucketing mode (post-CLI-parse / post-validation).
+///
+/// `InfoTimeCalibrate` is a deferred variant: the threshold is not
+/// known at CLI-parse time and is derived from the loaded snapshots
+/// after stage 2. The dispatch converts it into `InfoTime { threshold }`
+/// once calibration completes.
 #[derive(Copy, Clone, Debug)]
 enum Mode {
     Single,
     Physical { window_secs: f64 },
     Event { n: usize },
     InfoTime { threshold: f64 },
+    InfoTimeCalibrate,
 }
 
 impl Mode {
@@ -128,7 +144,7 @@ impl Mode {
             Mode::Single => "single",
             Mode::Physical { .. } => Clock::Physical.as_str(),
             Mode::Event { .. } => Clock::Event.as_str(),
-            Mode::InfoTime { .. } => Clock::InfoTime.as_str(),
+            Mode::InfoTime { .. } | Mode::InfoTimeCalibrate => Clock::InfoTime.as_str(),
         }
     }
 }
@@ -189,6 +205,36 @@ fn main() -> Result<()> {
             let mut b = InfoTimeBucketer::new(threshold);
             run_bucketed(&all_snapshots, &mut b, &cli, &config, &mode, t0)
         }
+        Mode::InfoTimeCalibrate => {
+            // Locked Stage-1 target band: [30 s, 120 s] median duration.
+            const TARGET_LO_NS: u64 = 30 * 1_000_000_000;
+            const TARGET_HI_NS: u64 = 120 * 1_000_000_000;
+            const MAX_ITERS: usize = 32;
+
+            eprintln!(
+                "[info-time] calibrating threshold over {} snapshots \
+                 (target median bucket duration ∈ [30s, 120s], max {} iters)…",
+                all_snapshots.len(),
+                MAX_ITERS,
+            );
+            let threshold = calibrate_info_time_threshold(
+                &all_snapshots,
+                TARGET_LO_NS,
+                TARGET_HI_NS,
+                MAX_ITERS,
+            )
+            .ok_or_else(|| {
+                anyhow::anyhow!(
+                    "info-time calibration failed: insufficient snapshots \
+                     (need ≥ 8) or zero posted-volume churn in the input"
+                )
+            })?;
+            eprintln!("[info-time] calibrated threshold = {:.6}", threshold);
+
+            let resolved = Mode::InfoTime { threshold };
+            let mut b = InfoTimeBucketer::new(threshold);
+            run_bucketed(&all_snapshots, &mut b, &cli, &config, &resolved, t0)
+        }
     }
 }
 
@@ -202,14 +248,18 @@ fn resolve_mode(cli: &Cli) -> Result<Mode> {
         },
         (Some(ClockArg::Event), _) => Mode::Event { n: cli.event_n },
         (Some(ClockArg::InfoTime), _) => {
-            let threshold = cli.volume_threshold.ok_or_else(|| {
-                anyhow::anyhow!(
-                    "--clock info-time requires --volume-threshold <V> \
-                     (units: posted-volume change accumulated per bucket, \
-                      same units as parquet `size` column)"
-                )
-            })?;
-            Mode::InfoTime { threshold }
+            match (cli.volume_threshold, cli.calibrate_info_time) {
+                (Some(_), true) => anyhow::bail!(
+                    "--volume-threshold and --calibrate-info-time are mutually exclusive; \
+                     pass one or the other"
+                ),
+                (Some(t), false) => Mode::InfoTime { threshold: t },
+                (None, true) => Mode::InfoTimeCalibrate,
+                (None, false) => anyhow::bail!(
+                    "--clock info-time requires either --volume-threshold <V> \
+                     or --calibrate-info-time"
+                ),
+            }
         }
         // Backward compat: bare `--window-secs N` ⇒ physical clock.
         (None, Some(w)) => Mode::Physical { window_secs: w },
@@ -233,6 +283,10 @@ fn resolve_mode(cli: &Cli) -> Result<Mode> {
                 threshold > 0.0 && threshold.is_finite(),
                 "--volume-threshold must be a positive finite number, got {threshold}",
             );
+        }
+        Mode::InfoTimeCalibrate => {
+            // No parameters to validate here — the threshold will be
+            // derived from the loaded snapshots after stage 2.
         }
         Mode::Single => {}
     }
@@ -302,7 +356,9 @@ fn run_bucketed<B: Bucketer>(
         Mode::Physical { window_secs } => format!("physical {:.0}s", window_secs),
         Mode::Event { n } => format!("event N={}", n),
         Mode::InfoTime { threshold } => format!("info-time vol≥{:.6}", threshold),
-        Mode::Single => unreachable!(),
+        // Resolved upstream — `InfoTimeCalibrate` is converted to
+        // `InfoTime { threshold }` before reaching this point.
+        Mode::Single | Mode::InfoTimeCalibrate => unreachable!(),
     };
     eprintln!(
         "      {} buckets ({mode_descr}) — {} eligible, {} skipped (min={} or library floor)",

@@ -1,0 +1,561 @@
+== physical_clock_rps.sh ==
+started: 2026-05-15T07:45:36+00:00
+repo:    /Users/franciscome/git/research/takens-rs
+log:     /Users/franciscome/git/research/takens-rs/datasets/rp/physical/_logs/physical_clock_rps__20260515T074536Z.log
+
+[build] cargo build --release -p takens_rs
+    Finished `release` profile [optimized] target(s) in 0.05s
+[build] ok: /Users/franciscome/git/research/takens-rs/target/release/takens_rs
+
+[discover] 3 exchanges: binance coinbase kraken
+
+
+── exchange: binance (5 parquets) ─────────────────
+[1] binance/binance_BTC-USDC_ob_sync_20260507_041711.731
+[1/5] Ingesting parquet: /Users/franciscome/git/research/takens-rs/datasets/raw/binance/orderbooks/binance_BTC-USDC_ob_sync_20260507_041711.731.parquet
+      17999 delta batches
+[2/5] Reconstructing book (depth=20)
+      14469 valid snapshots
+      76 buckets (physical 60s) — 75 eligible, 1 skipped (min=20 or library floor)
+  [physical_w493923_b000000] N=65    ts=[1778122932000000000..1778122990500000000] → /Users/franciscome/git/research/takens-rs/datasets/rp/physical/binance/binance_BTC-USDC_ob_sync_20260507_041711.731/physical_w493923_b000000.png
+  [physical_w493923_b000001] N=175   ts=[1778122992250000000..1778123046500000000] → /Users/franciscome/git/research/takens-rs/datasets/rp/physical/binance/binance_BTC-USDC_ob_sync_20260507_041711.731/physical_w493923_b000001.png
+  [physical_w493923_b000002] N=160   ts=[1778123072500000000..1778123131500000000] → /Users/franciscome/git/research/takens-rs/datasets/rp/physical/binance/binance_BTC-USDC_ob_sync_20260507_041711.731/physical_w493923_b000002.png
+  [physical_w493923_b000003] N=233   ts=[1778123132750000000..1778123192500000000] → /Users/franciscome/git/research/takens-rs/datasets/rp/physical/binance/binance_BTC-USDC_ob_sync_20260507_041711.731/physical_w493923_b000003.png
+  [physical_w493923_b000004] N=163   ts=[1778123192750000000..1778123252500000000] → /Users/franciscome/git/research/takens-rs/datasets/rp/physical/binance/binance_BTC-USDC_ob_sync_20260507_041711.731/physical_w493923_b000004.png
+  [physical_w493923_b000005] N=170   ts=[1778123253750000000..1778123313500000000] → /Users/franciscome/git/research/takens-rs/datasets/rp/physical/binance/binance_BTC-USDC_ob_sync_20260507_041711.731/physical_w493923_b000005.png
+  [physical_w493923_b000006] N=205   ts=[1778123313750000000..1778123373500000000] → /Users/franciscome/git/research/takens-rs/datasets/rp/physical/binance/binance_BTC-USDC_ob_sync_20260507_041711.731/physical_w493923_b000006.png
+  [physical_w493923_b000007] N=140   ts=[1778123380250000000..1778123440000000000] → /Users/franciscome/git/research/takens-rs/datasets/rp/physical/binance/binance_BTC-USDC_ob_sync_20260507_041711.731/physical_w493923_b000007.png
+  [physical_w493923_b000008] N=178   ts=[1778123440250000000..1778123500000000000] → /Users/franciscome/git/research/takens-rs/datasets/rp/physical/binance/binance_BTC-USDC_ob_sync_20260507_041711.731/physical_w493923_b000008.png
+  [physical_w493923_b000009] N=240   ts=[1778123500250000000..1778123560000000000] → /Users/franciscome/git/research/takens-rs/datasets/rp/physical/binance/binance_BTC-USDC_ob_sync_20260507_041711.731/physical_w493923_b000009.png
+  [physical_w493923_b000010] N=235   ts=[1778123560250000000..1778123620000000000] → /Users/franciscome/git/research/takens-rs/datasets/rp/physical/binance/binance_BTC-USDC_ob_sync_20260507_041711.731/physical_w493923_b000010.png
+  [physical_w493923_b000011] N=240   ts=[1778123620250000000..1778123680000000000] → /Users/franciscome/git/research/takens-rs/datasets/rp/physical/binance/binance_BTC-USDC_ob_sync_20260507_041711.731/physical_w493923_b000011.png
+  [physical_w493923_b000012] N=212   ts=[1778123680250000000..1778123739500000000] → /Users/franciscome/git/research/takens-rs/datasets/rp/physical/binance/binance_BTC-USDC_ob_sync_20260507_041711.731/physical_w493923_b000012.png
+  [physical_w493923_b000013] N=165   ts=[1778123740250000000..1778123800000000000] → /Users/franciscome/git/research/takens-rs/datasets/rp/physical/binance/binance_BTC-USDC_ob_sync_20260507_041711.731/physical_w493923_b000013.png
+  [physical_w493923_b000014] N=206   ts=[1778123800250000000..1778123860000000000] → /Users/franciscome/git/research/takens-rs/datasets/rp/physical/binance/binance_BTC-USDC_ob_sync_20260507_041711.731/physical_w493923_b000014.png
+  [physical_w493923_b000015] N=211   ts=[1778123860250000000..1778123919000000000] → /Users/franciscome/git/research/takens-rs/datasets/rp/physical/binance/binance_BTC-USDC_ob_sync_20260507_041711.731/physical_w493923_b000015.png
+  [physical_w493923_b000016] N=214   ts=[1778123921250000000..1778123981000000000] → /Users/franciscome/git/research/takens-rs/datasets/rp/physical/binance/binance_BTC-USDC_ob_sync_20260507_041711.731/physical_w493923_b000016.png
+  [physical_w493923_b000017] N=240   ts=[1778123981250000000..1778124041000000000] → /Users/franciscome/git/research/takens-rs/datasets/rp/physical/binance/binance_BTC-USDC_ob_sync_20260507_041711.731/physical_w493923_b000017.png
+  [physical_w493923_b000018] N=228   ts=[1778124041250000000..1778124101000000000] → /Users/franciscome/git/research/takens-rs/datasets/rp/physical/binance/binance_BTC-USDC_ob_sync_20260507_041711.731/physical_w493923_b000018.png
+  [physical_w493923_b000019] N=220   ts=[1778124101250000000..1778124161000000000] → /Users/franciscome/git/research/takens-rs/datasets/rp/physical/binance/binance_BTC-USDC_ob_sync_20260507_041711.731/physical_w493923_b000019.png
+  [physical_w493923_b000020] N=219   ts=[1778124161250000000..1778124221000000000] → /Users/franciscome/git/research/takens-rs/datasets/rp/physical/binance/binance_BTC-USDC_ob_sync_20260507_041711.731/physical_w493923_b000020.png
+  [physical_w493923_b000021] N=192   ts=[1778124221250000000..1778124280750000000] → /Users/franciscome/git/research/takens-rs/datasets/rp/physical/binance/binance_BTC-USDC_ob_sync_20260507_041711.731/physical_w493923_b000021.png
+  [physical_w493923_b000022] N=157   ts=[1778124281250000000..1778124339250000000] → /Users/franciscome/git/research/takens-rs/datasets/rp/physical/binance/binance_BTC-USDC_ob_sync_20260507_041711.731/physical_w493923_b000022.png
+  [physical_w493923_b000023] N=207   ts=[1778124343750000000..1778124403500000000] → /Users/franciscome/git/research/takens-rs/datasets/rp/physical/binance/binance_BTC-USDC_ob_sync_20260507_041711.731/physical_w493923_b000023.png
+  [physical_w493923_b000024] N=95    ts=[1778124403750000000..1778124463500000000] → /Users/franciscome/git/research/takens-rs/datasets/rp/physical/binance/binance_BTC-USDC_ob_sync_20260507_041711.731/physical_w493923_b000024.png
+  [physical_w493923_b000025] N=83    ts=[1778124463750000000..1778124523500000000] → /Users/franciscome/git/research/takens-rs/datasets/rp/physical/binance/binance_BTC-USDC_ob_sync_20260507_041711.731/physical_w493923_b000025.png
+  [physical_w493923_b000026] N=240   ts=[1778124523750000000..1778124583500000000] → /Users/franciscome/git/research/takens-rs/datasets/rp/physical/binance/binance_BTC-USDC_ob_sync_20260507_041711.731/physical_w493923_b000026.png
+  [physical_w493923_b000027] N=166   ts=[1778124583750000000..1778124643500000000] → /Users/franciscome/git/research/takens-rs/datasets/rp/physical/binance/binance_BTC-USDC_ob_sync_20260507_041711.731/physical_w493923_b000027.png
+  [physical_w493923_b000028] N=237   ts=[1778124643750000000..1778124703500000000] → /Users/franciscome/git/research/takens-rs/datasets/rp/physical/binance/binance_BTC-USDC_ob_sync_20260507_041711.731/physical_w493923_b000028.png
+  [physical_w493923_b000029] N=194   ts=[1778124703750000000..1778124763500000000] → /Users/franciscome/git/research/takens-rs/datasets/rp/physical/binance/binance_BTC-USDC_ob_sync_20260507_041711.731/physical_w493923_b000029.png
+  [physical_w493923_b000030] N=191   ts=[1778124763750000000..1778124823000000000] → /Users/franciscome/git/research/takens-rs/datasets/rp/physical/binance/binance_BTC-USDC_ob_sync_20260507_041711.731/physical_w493923_b000030.png
+  [physical_w493923_b000031] N=83    ts=[1778124823750000000..1778124883500000000] → /Users/franciscome/git/research/takens-rs/datasets/rp/physical/binance/binance_BTC-USDC_ob_sync_20260507_041711.731/physical_w493923_b000031.png
+  [physical_w493923_b000032] N=151   ts=[1778124883750000000..1778124943500000000] → /Users/franciscome/git/research/takens-rs/datasets/rp/physical/binance/binance_BTC-USDC_ob_sync_20260507_041711.731/physical_w493923_b000032.png
+  [physical_w493923_b000033] N=193   ts=[1778124943750000000..1778125003500000000] → /Users/franciscome/git/research/takens-rs/datasets/rp/physical/binance/binance_BTC-USDC_ob_sync_20260507_041711.731/physical_w493923_b000033.png
+  [physical_w493923_b000034] N=209   ts=[1778125003750000000..1778125063500000000] → /Users/franciscome/git/research/takens-rs/datasets/rp/physical/binance/binance_BTC-USDC_ob_sync_20260507_041711.731/physical_w493923_b000034.png
+  [physical_w493923_b000035] N=232   ts=[1778125063750000000..1778125123500000000] → /Users/franciscome/git/research/takens-rs/datasets/rp/physical/binance/binance_BTC-USDC_ob_sync_20260507_041711.731/physical_w493923_b000035.png
+  [physical_w493923_b000036] N=240   ts=[1778125123750000000..1778125183500000000] → /Users/franciscome/git/research/takens-rs/datasets/rp/physical/binance/binance_BTC-USDC_ob_sync_20260507_041711.731/physical_w493923_b000036.png
+  [physical_w493923_b000037] N=31    ts=[1778125183750000000..1778125243500000000] → /Users/franciscome/git/research/takens-rs/datasets/rp/physical/binance/binance_BTC-USDC_ob_sync_20260507_041711.731/physical_w493923_b000037.png
+  [physical_w493923_b000038] N=219   ts=[1778125243750000000..1778125303500000000] → /Users/franciscome/git/research/takens-rs/datasets/rp/physical/binance/binance_BTC-USDC_ob_sync_20260507_041711.731/physical_w493923_b000038.png
+  [physical_w493923_b000039] N=203   ts=[1778125303750000000..1778125363500000000] → /Users/franciscome/git/research/takens-rs/datasets/rp/physical/binance/binance_BTC-USDC_ob_sync_20260507_041711.731/physical_w493923_b000039.png
+  [physical_w493923_b000040] N=152   ts=[1778125363750000000..1778125423500000000] → /Users/franciscome/git/research/takens-rs/datasets/rp/physical/binance/binance_BTC-USDC_ob_sync_20260507_041711.731/physical_w493923_b000040.png
+  [physical_w493923_b000041] N=217   ts=[1778125423750000000..1778125483500000000] → /Users/franciscome/git/research/takens-rs/datasets/rp/physical/binance/binance_BTC-USDC_ob_sync_20260507_041711.731/physical_w493923_b000041.png
+  [physical_w493923_b000042] N=203   ts=[1778125483750000000..1778125543500000000] → /Users/franciscome/git/research/takens-rs/datasets/rp/physical/binance/binance_BTC-USDC_ob_sync_20260507_041711.731/physical_w493923_b000042.png
+  [physical_w493923_b000043] N=240   ts=[1778125543750000000..1778125603500000000] → /Users/franciscome/git/research/takens-rs/datasets/rp/physical/binance/binance_BTC-USDC_ob_sync_20260507_041711.731/physical_w493923_b000043.png
+  [physical_w493923_b000044] N=240   ts=[1778125603750000000..1778125663500000000] → /Users/franciscome/git/research/takens-rs/datasets/rp/physical/binance/binance_BTC-USDC_ob_sync_20260507_041711.731/physical_w493923_b000044.png
+  [physical_w493923_b000045] N=221   ts=[1778125663750000000..1778125723000000000] → /Users/franciscome/git/research/takens-rs/datasets/rp/physical/binance/binance_BTC-USDC_ob_sync_20260507_041711.731/physical_w493923_b000045.png
+  [physical_w493923_b000046] N=190   ts=[1778125723750000000..1778125783500000000] → /Users/franciscome/git/research/takens-rs/datasets/rp/physical/binance/binance_BTC-USDC_ob_sync_20260507_041711.731/physical_w493923_b000046.png
+  [physical_w493923_b000047] N=225   ts=[1778125783750000000..1778125843500000000] → /Users/franciscome/git/research/takens-rs/datasets/rp/physical/binance/binance_BTC-USDC_ob_sync_20260507_041711.731/physical_w493923_b000047.png
+  [physical_w493923_b000048] N=233   ts=[1778125843750000000..1778125903500000000] → /Users/franciscome/git/research/takens-rs/datasets/rp/physical/binance/binance_BTC-USDC_ob_sync_20260507_041711.731/physical_w493923_b000048.png
+  [physical_w493923_b000049] N=158   ts=[1778125903750000000..1778125963250000000] → /Users/franciscome/git/research/takens-rs/datasets/rp/physical/binance/binance_BTC-USDC_ob_sync_20260507_041711.731/physical_w493923_b000049.png
+  [physical_w493923_b000050] N=178   ts=[1778125968500000000..1778126028250000000] → /Users/franciscome/git/research/takens-rs/datasets/rp/physical/binance/binance_BTC-USDC_ob_sync_20260507_041711.731/physical_w493923_b000050.png
+  [physical_w493923_b000051] N=240   ts=[1778126028500000000..1778126088250000000] → /Users/franciscome/git/research/takens-rs/datasets/rp/physical/binance/binance_BTC-USDC_ob_sync_20260507_041711.731/physical_w493923_b000051.png
+  [physical_w493923_b000052] N=214   ts=[1778126088500000000..1778126147500000000] → /Users/franciscome/git/research/takens-rs/datasets/rp/physical/binance/binance_BTC-USDC_ob_sync_20260507_041711.731/physical_w493923_b000052.png
+  [physical_w493923_b000053] N=182   ts=[1778126148750000000..1778126207500000000] → /Users/franciscome/git/research/takens-rs/datasets/rp/physical/binance/binance_BTC-USDC_ob_sync_20260507_041711.731/physical_w493923_b000053.png
+  [physical_w493923_b000054] N=146   ts=[1778126208750000000..1778126251500000000] → /Users/franciscome/git/research/takens-rs/datasets/rp/physical/binance/binance_BTC-USDC_ob_sync_20260507_041711.731/physical_w493923_b000054.png
+  [physical_w493923_b000055] N=182   ts=[1778126269250000000..1778126329000000000] → /Users/franciscome/git/research/takens-rs/datasets/rp/physical/binance/binance_BTC-USDC_ob_sync_20260507_041711.731/physical_w493923_b000055.png
+  [physical_w493923_b000056] N=240   ts=[1778126329250000000..1778126389000000000] → /Users/franciscome/git/research/takens-rs/datasets/rp/physical/binance/binance_BTC-USDC_ob_sync_20260507_041711.731/physical_w493923_b000056.png
+  [physical_w493923_b000057] N=43    ts=[1778126389250000000..1778126399750000000] [trunc@parquet-boundary] → /Users/franciscome/git/research/takens-rs/datasets/rp/physical/binance/binance_BTC-USDC_ob_sync_20260507_041711.731/physical_w493923_b000057.png
+  [physical_w493924_b000000] N=171   ts=[1778126400000000000..1778126459750000000] → /Users/franciscome/git/research/takens-rs/datasets/rp/physical/binance/binance_BTC-USDC_ob_sync_20260507_041711.731/physical_w493924_b000000.png
+  [physical_w493924_b000001] N=139   ts=[1778126460000000000..1778126519750000000] → /Users/franciscome/git/research/takens-rs/datasets/rp/physical/binance/binance_BTC-USDC_ob_sync_20260507_041711.731/physical_w493924_b000001.png
+  [physical_w493924_b000002] N=235   ts=[1778126520000000000..1778126579750000000] → /Users/franciscome/git/research/takens-rs/datasets/rp/physical/binance/binance_BTC-USDC_ob_sync_20260507_041711.731/physical_w493924_b000002.png
+  [physical_w493924_b000003] N=233   ts=[1778126580000000000..1778126639750000000] → /Users/franciscome/git/research/takens-rs/datasets/rp/physical/binance/binance_BTC-USDC_ob_sync_20260507_041711.731/physical_w493924_b000003.png
+  [physical_w493924_b000004] N=234   ts=[1778126640000000000..1778126699750000000] → /Users/franciscome/git/research/takens-rs/datasets/rp/physical/binance/binance_BTC-USDC_ob_sync_20260507_041711.731/physical_w493924_b000004.png
+  [physical_w493924_b000005] N=222   ts=[1778126700000000000..1778126759750000000] → /Users/franciscome/git/research/takens-rs/datasets/rp/physical/binance/binance_BTC-USDC_ob_sync_20260507_041711.731/physical_w493924_b000005.png
+  [physical_w493924_b000006] N=187   ts=[1778126760000000000..1778126819750000000] → /Users/franciscome/git/research/takens-rs/datasets/rp/physical/binance/binance_BTC-USDC_ob_sync_20260507_041711.731/physical_w493924_b000006.png
+  [physical_w493924_b000007] N=216   ts=[1778126820000000000..1778126879750000000] → /Users/franciscome/git/research/takens-rs/datasets/rp/physical/binance/binance_BTC-USDC_ob_sync_20260507_041711.731/physical_w493924_b000007.png
+  [physical_w493924_b000008] N=200   ts=[1778126880000000000..1778126939750000000] → /Users/franciscome/git/research/takens-rs/datasets/rp/physical/binance/binance_BTC-USDC_ob_sync_20260507_041711.731/physical_w493924_b000008.png
+  [physical_w493924_b000009] N=134   ts=[1778126940000000000..1778126999750000000] → /Users/franciscome/git/research/takens-rs/datasets/rp/physical/binance/binance_BTC-USDC_ob_sync_20260507_041711.731/physical_w493924_b000009.png
+  [physical_w493924_b000010] N=225   ts=[1778127000000000000..1778127059750000000] → /Users/franciscome/git/research/takens-rs/datasets/rp/physical/binance/binance_BTC-USDC_ob_sync_20260507_041711.731/physical_w493924_b000010.png
+  [physical_w493924_b000011] N=226   ts=[1778127060000000000..1778127119750000000] → /Users/franciscome/git/research/takens-rs/datasets/rp/physical/binance/binance_BTC-USDC_ob_sync_20260507_041711.731/physical_w493924_b000011.png
+  [physical_w493924_b000012] N=196   ts=[1778127120000000000..1778127179750000000] → /Users/franciscome/git/research/takens-rs/datasets/rp/physical/binance/binance_BTC-USDC_ob_sync_20260507_041711.731/physical_w493924_b000012.png
+  [physical_w493924_b000013] N=210   ts=[1778127180000000000..1778127239750000000] → /Users/franciscome/git/research/takens-rs/datasets/rp/physical/binance/binance_BTC-USDC_ob_sync_20260507_041711.731/physical_w493924_b000013.png
+  [physical_w493924_b000014] N=225   ts=[1778127240000000000..1778127299750000000] → /Users/franciscome/git/research/takens-rs/datasets/rp/physical/binance/binance_BTC-USDC_ob_sync_20260507_041711.731/physical_w493924_b000014.png
+  [physical_w493924_b000015] N=233   ts=[1778127300000000000..1778127359750000000] → /Users/franciscome/git/research/takens-rs/datasets/rp/physical/binance/binance_BTC-USDC_ob_sync_20260507_041711.731/physical_w493924_b000015.png
+  [physical_w493924_b000016] N=221   ts=[1778127360250000000..1778127420000000000] → /Users/franciscome/git/research/takens-rs/datasets/rp/physical/binance/binance_BTC-USDC_ob_sync_20260507_041711.731/physical_w493924_b000016.png
+
+Done in 0.13s — 75 physical RPs saved to /Users/franciscome/git/research/takens-rs/datasets/rp/physical/binance/binance_BTC-USDC_ob_sync_20260507_041711.731
+[2] binance/binance_BTC-USDC_ob_sync_20260507_053211.736
+[1/5] Ingesting parquet: /Users/franciscome/git/research/takens-rs/datasets/raw/binance/orderbooks/binance_BTC-USDC_ob_sync_20260507_053211.736.parquet
+      18000 delta batches
+[2/5] Reconstructing book (depth=20)
+      16268 valid snapshots
+      76 buckets (physical 60s) — 76 eligible, 0 skipped (min=20 or library floor)
+  [physical_w493924_b000000] N=219   ts=[1778127443250000000..1778127503000000000] → /Users/franciscome/git/research/takens-rs/datasets/rp/physical/binance/binance_BTC-USDC_ob_sync_20260507_053211.736/physical_w493924_b000000.png
+  [physical_w493924_b000001] N=150   ts=[1778127503250000000..1778127563000000000] → /Users/franciscome/git/research/takens-rs/datasets/rp/physical/binance/binance_BTC-USDC_ob_sync_20260507_053211.736/physical_w493924_b000001.png
+  [physical_w493924_b000002] N=206   ts=[1778127563250000000..1778127623000000000] → /Users/franciscome/git/research/takens-rs/datasets/rp/physical/binance/binance_BTC-USDC_ob_sync_20260507_053211.736/physical_w493924_b000002.png
+  [physical_w493924_b000003] N=240   ts=[1778127623250000000..1778127683000000000] → /Users/franciscome/git/research/takens-rs/datasets/rp/physical/binance/binance_BTC-USDC_ob_sync_20260507_053211.736/physical_w493924_b000003.png
+  [physical_w493924_b000004] N=236   ts=[1778127683250000000..1778127743000000000] → /Users/franciscome/git/research/takens-rs/datasets/rp/physical/binance/binance_BTC-USDC_ob_sync_20260507_053211.736/physical_w493924_b000004.png
+  [physical_w493924_b000005] N=239   ts=[1778127743250000000..1778127803000000000] → /Users/franciscome/git/research/takens-rs/datasets/rp/physical/binance/binance_BTC-USDC_ob_sync_20260507_053211.736/physical_w493924_b000005.png
+  [physical_w493924_b000006] N=224   ts=[1778127803250000000..1778127863000000000] → /Users/franciscome/git/research/takens-rs/datasets/rp/physical/binance/binance_BTC-USDC_ob_sync_20260507_053211.736/physical_w493924_b000006.png
+  [physical_w493924_b000007] N=240   ts=[1778127863250000000..1778127923000000000] → /Users/franciscome/git/research/takens-rs/datasets/rp/physical/binance/binance_BTC-USDC_ob_sync_20260507_053211.736/physical_w493924_b000007.png
+  [physical_w493924_b000008] N=234   ts=[1778127923250000000..1778127982750000000] → /Users/franciscome/git/research/takens-rs/datasets/rp/physical/binance/binance_BTC-USDC_ob_sync_20260507_053211.736/physical_w493924_b000008.png
+  [physical_w493924_b000009] N=214   ts=[1778127983250000000..1778128043000000000] → /Users/franciscome/git/research/takens-rs/datasets/rp/physical/binance/binance_BTC-USDC_ob_sync_20260507_053211.736/physical_w493924_b000009.png
+  [physical_w493924_b000010] N=240   ts=[1778128043250000000..1778128103000000000] → /Users/franciscome/git/research/takens-rs/datasets/rp/physical/binance/binance_BTC-USDC_ob_sync_20260507_053211.736/physical_w493924_b000010.png
+  [physical_w493924_b000011] N=240   ts=[1778128103250000000..1778128163000000000] → /Users/franciscome/git/research/takens-rs/datasets/rp/physical/binance/binance_BTC-USDC_ob_sync_20260507_053211.736/physical_w493924_b000011.png
+  [physical_w493924_b000012] N=240   ts=[1778128163250000000..1778128223000000000] → /Users/franciscome/git/research/takens-rs/datasets/rp/physical/binance/binance_BTC-USDC_ob_sync_20260507_053211.736/physical_w493924_b000012.png
+  [physical_w493924_b000013] N=228   ts=[1778128223250000000..1778128283000000000] → /Users/franciscome/git/research/takens-rs/datasets/rp/physical/binance/binance_BTC-USDC_ob_sync_20260507_053211.736/physical_w493924_b000013.png
+  [physical_w493924_b000014] N=240   ts=[1778128283250000000..1778128343000000000] → /Users/franciscome/git/research/takens-rs/datasets/rp/physical/binance/binance_BTC-USDC_ob_sync_20260507_053211.736/physical_w493924_b000014.png
+  [physical_w493924_b000015] N=198   ts=[1778128343250000000..1778128403000000000] → /Users/franciscome/git/research/takens-rs/datasets/rp/physical/binance/binance_BTC-USDC_ob_sync_20260507_053211.736/physical_w493924_b000015.png
+  [physical_w493924_b000016] N=114   ts=[1778128403500000000..1778128463250000000] → /Users/franciscome/git/research/takens-rs/datasets/rp/physical/binance/binance_BTC-USDC_ob_sync_20260507_053211.736/physical_w493924_b000016.png
+  [physical_w493924_b000017] N=234   ts=[1778128463500000000..1778128523250000000] → /Users/franciscome/git/research/takens-rs/datasets/rp/physical/binance/binance_BTC-USDC_ob_sync_20260507_053211.736/physical_w493924_b000017.png
+  [physical_w493924_b000018] N=206   ts=[1778128523500000000..1778128583250000000] → /Users/franciscome/git/research/takens-rs/datasets/rp/physical/binance/binance_BTC-USDC_ob_sync_20260507_053211.736/physical_w493924_b000018.png
+  [physical_w493924_b000019] N=240   ts=[1778128583500000000..1778128643250000000] → /Users/franciscome/git/research/takens-rs/datasets/rp/physical/binance/binance_BTC-USDC_ob_sync_20260507_053211.736/physical_w493924_b000019.png
+  [physical_w493924_b000020] N=216   ts=[1778128643500000000..1778128703250000000] → /Users/franciscome/git/research/takens-rs/datasets/rp/physical/binance/binance_BTC-USDC_ob_sync_20260507_053211.736/physical_w493924_b000020.png
+  [physical_w493924_b000021] N=196   ts=[1778128703500000000..1778128763250000000] → /Users/franciscome/git/research/takens-rs/datasets/rp/physical/binance/binance_BTC-USDC_ob_sync_20260507_053211.736/physical_w493924_b000021.png
+  [physical_w493924_b000022] N=240   ts=[1778128763500000000..1778128823250000000] → /Users/franciscome/git/research/takens-rs/datasets/rp/physical/binance/binance_BTC-USDC_ob_sync_20260507_053211.736/physical_w493924_b000022.png
+  [physical_w493924_b000023] N=239   ts=[1778128823500000000..1778128883250000000] → /Users/franciscome/git/research/takens-rs/datasets/rp/physical/binance/binance_BTC-USDC_ob_sync_20260507_053211.736/physical_w493924_b000023.png
+  [physical_w493924_b000024] N=236   ts=[1778128883500000000..1778128943250000000] → /Users/franciscome/git/research/takens-rs/datasets/rp/physical/binance/binance_BTC-USDC_ob_sync_20260507_053211.736/physical_w493924_b000024.png
+  [physical_w493924_b000025] N=225   ts=[1778128943500000000..1778129003250000000] → /Users/franciscome/git/research/takens-rs/datasets/rp/physical/binance/binance_BTC-USDC_ob_sync_20260507_053211.736/physical_w493924_b000025.png
+  [physical_w493924_b000026] N=150   ts=[1778129003500000000..1778129063250000000] → /Users/franciscome/git/research/takens-rs/datasets/rp/physical/binance/binance_BTC-USDC_ob_sync_20260507_053211.736/physical_w493924_b000026.png
+  [physical_w493924_b000027] N=201   ts=[1778129063500000000..1778129123000000000] → /Users/franciscome/git/research/takens-rs/datasets/rp/physical/binance/binance_BTC-USDC_ob_sync_20260507_053211.736/physical_w493924_b000027.png
+  [physical_w493924_b000028] N=145   ts=[1778129123500000000..1778129183250000000] → /Users/franciscome/git/research/takens-rs/datasets/rp/physical/binance/binance_BTC-USDC_ob_sync_20260507_053211.736/physical_w493924_b000028.png
+  [physical_w493924_b000029] N=239   ts=[1778129183500000000..1778129243250000000] → /Users/franciscome/git/research/takens-rs/datasets/rp/physical/binance/binance_BTC-USDC_ob_sync_20260507_053211.736/physical_w493924_b000029.png
+  [physical_w493924_b000030] N=240   ts=[1778129243500000000..1778129303250000000] → /Users/franciscome/git/research/takens-rs/datasets/rp/physical/binance/binance_BTC-USDC_ob_sync_20260507_053211.736/physical_w493924_b000030.png
+  [physical_w493924_b000031] N=229   ts=[1778129303500000000..1778129362250000000] → /Users/franciscome/git/research/takens-rs/datasets/rp/physical/binance/binance_BTC-USDC_ob_sync_20260507_053211.736/physical_w493924_b000031.png
+  [physical_w493924_b000032] N=215   ts=[1778129363500000000..1778129423250000000] → /Users/franciscome/git/research/takens-rs/datasets/rp/physical/binance/binance_BTC-USDC_ob_sync_20260507_053211.736/physical_w493924_b000032.png
+  [physical_w493924_b000033] N=235   ts=[1778129423500000000..1778129483250000000] → /Users/franciscome/git/research/takens-rs/datasets/rp/physical/binance/binance_BTC-USDC_ob_sync_20260507_053211.736/physical_w493924_b000033.png
+  [physical_w493924_b000034] N=225   ts=[1778129483500000000..1778129543250000000] → /Users/franciscome/git/research/takens-rs/datasets/rp/physical/binance/binance_BTC-USDC_ob_sync_20260507_053211.736/physical_w493924_b000034.png
+  [physical_w493924_b000035] N=238   ts=[1778129543500000000..1778129603250000000] → /Users/franciscome/git/research/takens-rs/datasets/rp/physical/binance/binance_BTC-USDC_ob_sync_20260507_053211.736/physical_w493924_b000035.png
+  [physical_w493924_b000036] N=240   ts=[1778129603500000000..1778129663250000000] → /Users/franciscome/git/research/takens-rs/datasets/rp/physical/binance/binance_BTC-USDC_ob_sync_20260507_053211.736/physical_w493924_b000036.png
+  [physical_w493924_b000037] N=238   ts=[1778129663500000000..1778129723250000000] → /Users/franciscome/git/research/takens-rs/datasets/rp/physical/binance/binance_BTC-USDC_ob_sync_20260507_053211.736/physical_w493924_b000037.png
+  [physical_w493924_b000038] N=219   ts=[1778129723500000000..1778129783250000000] → /Users/franciscome/git/research/takens-rs/datasets/rp/physical/binance/binance_BTC-USDC_ob_sync_20260507_053211.736/physical_w493924_b000038.png
+  [physical_w493924_b000039] N=240   ts=[1778129783500000000..1778129843250000000] → /Users/franciscome/git/research/takens-rs/datasets/rp/physical/binance/binance_BTC-USDC_ob_sync_20260507_053211.736/physical_w493924_b000039.png
+  [physical_w493924_b000040] N=164   ts=[1778129843500000000..1778129903250000000] → /Users/franciscome/git/research/takens-rs/datasets/rp/physical/binance/binance_BTC-USDC_ob_sync_20260507_053211.736/physical_w493924_b000040.png
+  [physical_w493924_b000041] N=223   ts=[1778129903500000000..1778129963250000000] → /Users/franciscome/git/research/takens-rs/datasets/rp/physical/binance/binance_BTC-USDC_ob_sync_20260507_053211.736/physical_w493924_b000041.png
+  [physical_w493924_b000042] N=88    ts=[1778129963500000000..1778129999750000000] [trunc@parquet-boundary] → /Users/franciscome/git/research/takens-rs/datasets/rp/physical/binance/binance_BTC-USDC_ob_sync_20260507_053211.736/physical_w493924_b000042.png
+  [physical_w493925_b000000] N=232   ts=[1778130000000000000..1778130059750000000] → /Users/franciscome/git/research/takens-rs/datasets/rp/physical/binance/binance_BTC-USDC_ob_sync_20260507_053211.736/physical_w493925_b000000.png
+  [physical_w493925_b000001] N=225   ts=[1778130060000000000..1778130119750000000] → /Users/franciscome/git/research/takens-rs/datasets/rp/physical/binance/binance_BTC-USDC_ob_sync_20260507_053211.736/physical_w493925_b000001.png
+  [physical_w493925_b000002] N=240   ts=[1778130120000000000..1778130179750000000] → /Users/franciscome/git/research/takens-rs/datasets/rp/physical/binance/binance_BTC-USDC_ob_sync_20260507_053211.736/physical_w493925_b000002.png
+  [physical_w493925_b000003] N=191   ts=[1778130180000000000..1778130239750000000] → /Users/franciscome/git/research/takens-rs/datasets/rp/physical/binance/binance_BTC-USDC_ob_sync_20260507_053211.736/physical_w493925_b000003.png
+  [physical_w493925_b000004] N=182   ts=[1778130240000000000..1778130299750000000] → /Users/franciscome/git/research/takens-rs/datasets/rp/physical/binance/binance_BTC-USDC_ob_sync_20260507_053211.736/physical_w493925_b000004.png
+  [physical_w493925_b000005] N=238   ts=[1778130300000000000..1778130359250000000] → /Users/franciscome/git/research/takens-rs/datasets/rp/physical/binance/binance_BTC-USDC_ob_sync_20260507_053211.736/physical_w493925_b000005.png
+  [physical_w493925_b000006] N=240   ts=[1778130362250000000..1778130422000000000] → /Users/franciscome/git/research/takens-rs/datasets/rp/physical/binance/binance_BTC-USDC_ob_sync_20260507_053211.736/physical_w493925_b000006.png
+  [physical_w493925_b000007] N=240   ts=[1778130422250000000..1778130482000000000] → /Users/franciscome/git/research/takens-rs/datasets/rp/physical/binance/binance_BTC-USDC_ob_sync_20260507_053211.736/physical_w493925_b000007.png
+  [physical_w493925_b000008] N=240   ts=[1778130482250000000..1778130542000000000] → /Users/franciscome/git/research/takens-rs/datasets/rp/physical/binance/binance_BTC-USDC_ob_sync_20260507_053211.736/physical_w493925_b000008.png
+  [physical_w493925_b000009] N=240   ts=[1778130542250000000..1778130602000000000] → /Users/franciscome/git/research/takens-rs/datasets/rp/physical/binance/binance_BTC-USDC_ob_sync_20260507_053211.736/physical_w493925_b000009.png
+  [physical_w493925_b000010] N=240   ts=[1778130602250000000..1778130662000000000] → /Users/franciscome/git/research/takens-rs/datasets/rp/physical/binance/binance_BTC-USDC_ob_sync_20260507_053211.736/physical_w493925_b000010.png
+  [physical_w493925_b000011] N=240   ts=[1778130662500000000..1778130722250000000] → /Users/franciscome/git/research/takens-rs/datasets/rp/physical/binance/binance_BTC-USDC_ob_sync_20260507_053211.736/physical_w493925_b000011.png
+  [physical_w493925_b000012] N=224   ts=[1778130722500000000..1778130782250000000] → /Users/franciscome/git/research/takens-rs/datasets/rp/physical/binance/binance_BTC-USDC_ob_sync_20260507_053211.736/physical_w493925_b000012.png
+  [physical_w493925_b000013] N=214   ts=[1778130783000000000..1778130842750000000] → /Users/franciscome/git/research/takens-rs/datasets/rp/physical/binance/binance_BTC-USDC_ob_sync_20260507_053211.736/physical_w493925_b000013.png
+  [physical_w493925_b000014] N=236   ts=[1778130843000000000..1778130902750000000] → /Users/franciscome/git/research/takens-rs/datasets/rp/physical/binance/binance_BTC-USDC_ob_sync_20260507_053211.736/physical_w493925_b000014.png
+  [physical_w493925_b000015] N=189   ts=[1778130903000000000..1778130962750000000] → /Users/franciscome/git/research/takens-rs/datasets/rp/physical/binance/binance_BTC-USDC_ob_sync_20260507_053211.736/physical_w493925_b000015.png
+  [physical_w493925_b000016] N=236   ts=[1778130963000000000..1778131022750000000] → /Users/franciscome/git/research/takens-rs/datasets/rp/physical/binance/binance_BTC-USDC_ob_sync_20260507_053211.736/physical_w493925_b000016.png
+  [physical_w493925_b000017] N=240   ts=[1778131023000000000..1778131082750000000] → /Users/franciscome/git/research/takens-rs/datasets/rp/physical/binance/binance_BTC-USDC_ob_sync_20260507_053211.736/physical_w493925_b000017.png
+  [physical_w493925_b000018] N=224   ts=[1778131083000000000..1778131142750000000] → /Users/franciscome/git/research/takens-rs/datasets/rp/physical/binance/binance_BTC-USDC_ob_sync_20260507_053211.736/physical_w493925_b000018.png
+  [physical_w493925_b000019] N=222   ts=[1778131143000000000..1778131202750000000] → /Users/franciscome/git/research/takens-rs/datasets/rp/physical/binance/binance_BTC-USDC_ob_sync_20260507_053211.736/physical_w493925_b000019.png
+  [physical_w493925_b000020] N=217   ts=[1778131203000000000..1778131262750000000] → /Users/franciscome/git/research/takens-rs/datasets/rp/physical/binance/binance_BTC-USDC_ob_sync_20260507_053211.736/physical_w493925_b000020.png
+  [physical_w493925_b000021] N=221   ts=[1778131263000000000..1778131322750000000] → /Users/franciscome/git/research/takens-rs/datasets/rp/physical/binance/binance_BTC-USDC_ob_sync_20260507_053211.736/physical_w493925_b000021.png
+  [physical_w493925_b000022] N=240   ts=[1778131323000000000..1778131382750000000] → /Users/franciscome/git/research/takens-rs/datasets/rp/physical/binance/binance_BTC-USDC_ob_sync_20260507_053211.736/physical_w493925_b000022.png
+  [physical_w493925_b000023] N=216   ts=[1778131383000000000..1778131442750000000] → /Users/franciscome/git/research/takens-rs/datasets/rp/physical/binance/binance_BTC-USDC_ob_sync_20260507_053211.736/physical_w493925_b000023.png
+  [physical_w493925_b000024] N=240   ts=[1778131443000000000..1778131502750000000] → /Users/franciscome/git/research/takens-rs/datasets/rp/physical/binance/binance_BTC-USDC_ob_sync_20260507_053211.736/physical_w493925_b000024.png
+  [physical_w493925_b000025] N=238   ts=[1778131503000000000..1778131562750000000] → /Users/franciscome/git/research/takens-rs/datasets/rp/physical/binance/binance_BTC-USDC_ob_sync_20260507_053211.736/physical_w493925_b000025.png
+  [physical_w493925_b000026] N=131   ts=[1778131563000000000..1778131622750000000] → /Users/franciscome/git/research/takens-rs/datasets/rp/physical/binance/binance_BTC-USDC_ob_sync_20260507_053211.736/physical_w493925_b000026.png
+  [physical_w493925_b000027] N=62    ts=[1778131623000000000..1778131682750000000] → /Users/franciscome/git/research/takens-rs/datasets/rp/physical/binance/binance_BTC-USDC_ob_sync_20260507_053211.736/physical_w493925_b000027.png
+  [physical_w493925_b000028] N=167   ts=[1778131683000000000..1778131742750000000] → /Users/franciscome/git/research/takens-rs/datasets/rp/physical/binance/binance_BTC-USDC_ob_sync_20260507_053211.736/physical_w493925_b000028.png
+  [physical_w493925_b000029] N=240   ts=[1778131743000000000..1778131802750000000] → /Users/franciscome/git/research/takens-rs/datasets/rp/physical/binance/binance_BTC-USDC_ob_sync_20260507_053211.736/physical_w493925_b000029.png
+  [physical_w493925_b000030] N=234   ts=[1778131803000000000..1778131862250000000] → /Users/franciscome/git/research/takens-rs/datasets/rp/physical/binance/binance_BTC-USDC_ob_sync_20260507_053211.736/physical_w493925_b000030.png
+  [physical_w493925_b000031] N=231   ts=[1778131863000000000..1778131922750000000] → /Users/franciscome/git/research/takens-rs/datasets/rp/physical/binance/binance_BTC-USDC_ob_sync_20260507_053211.736/physical_w493925_b000031.png
+  [physical_w493925_b000032] N=35    ts=[1778131923000000000..1778131931500000000] → /Users/franciscome/git/research/takens-rs/datasets/rp/physical/binance/binance_BTC-USDC_ob_sync_20260507_053211.736/physical_w493925_b000032.png
+
+Done in 0.13s — 76 physical RPs saved to /Users/franciscome/git/research/takens-rs/datasets/rp/physical/binance/binance_BTC-USDC_ob_sync_20260507_053211.736
+[3] binance/binance_BTC-USDC_ob_sync_20260507_064711.762
+[1/5] Ingesting parquet: /Users/franciscome/git/research/takens-rs/datasets/raw/binance/orderbooks/binance_BTC-USDC_ob_sync_20260507_064711.762.parquet
+      18000 delta batches
+[2/5] Reconstructing book (depth=20)
+      16364 valid snapshots
+      76 buckets (physical 60s) — 75 eligible, 1 skipped (min=20 or library floor)
+  [physical_w493925_b000000] N=76    ts=[1778131958250000000..1778132018000000000] → /Users/franciscome/git/research/takens-rs/datasets/rp/physical/binance/binance_BTC-USDC_ob_sync_20260507_064711.762/physical_w493925_b000000.png
+  [physical_w493925_b000001] N=210   ts=[1778132018250000000..1778132078000000000] → /Users/franciscome/git/research/takens-rs/datasets/rp/physical/binance/binance_BTC-USDC_ob_sync_20260507_064711.762/physical_w493925_b000001.png
+  [physical_w493925_b000002] N=227   ts=[1778132078250000000..1778132137500000000] → /Users/franciscome/git/research/takens-rs/datasets/rp/physical/binance/binance_BTC-USDC_ob_sync_20260507_064711.762/physical_w493925_b000002.png
+  [physical_w493925_b000003] N=131   ts=[1778132138500000000..1778132198250000000] → /Users/franciscome/git/research/takens-rs/datasets/rp/physical/binance/binance_BTC-USDC_ob_sync_20260507_064711.762/physical_w493925_b000003.png
+  [physical_w493925_b000004] N=237   ts=[1778132198500000000..1778132258250000000] → /Users/franciscome/git/research/takens-rs/datasets/rp/physical/binance/binance_BTC-USDC_ob_sync_20260507_064711.762/physical_w493925_b000004.png
+  [physical_w493925_b000005] N=181   ts=[1778132258500000000..1778132318250000000] → /Users/franciscome/git/research/takens-rs/datasets/rp/physical/binance/binance_BTC-USDC_ob_sync_20260507_064711.762/physical_w493925_b000005.png
+  [physical_w493925_b000006] N=208   ts=[1778132318500000000..1778132378250000000] → /Users/franciscome/git/research/takens-rs/datasets/rp/physical/binance/binance_BTC-USDC_ob_sync_20260507_064711.762/physical_w493925_b000006.png
+  [physical_w493925_b000007] N=240   ts=[1778132378750000000..1778132438500000000] → /Users/franciscome/git/research/takens-rs/datasets/rp/physical/binance/binance_BTC-USDC_ob_sync_20260507_064711.762/physical_w493925_b000007.png
+  [physical_w493925_b000008] N=235   ts=[1778132438750000000..1778132498500000000] → /Users/franciscome/git/research/takens-rs/datasets/rp/physical/binance/binance_BTC-USDC_ob_sync_20260507_064711.762/physical_w493925_b000008.png
+  [physical_w493925_b000009] N=235   ts=[1778132498750000000..1778132558500000000] → /Users/franciscome/git/research/takens-rs/datasets/rp/physical/binance/binance_BTC-USDC_ob_sync_20260507_064711.762/physical_w493925_b000009.png
+  [physical_w493925_b000010] N=237   ts=[1778132558750000000..1778132618500000000] → /Users/franciscome/git/research/takens-rs/datasets/rp/physical/binance/binance_BTC-USDC_ob_sync_20260507_064711.762/physical_w493925_b000010.png
+  [physical_w493925_b000011] N=237   ts=[1778132618750000000..1778132678500000000] → /Users/franciscome/git/research/takens-rs/datasets/rp/physical/binance/binance_BTC-USDC_ob_sync_20260507_064711.762/physical_w493925_b000011.png
+  [physical_w493925_b000012] N=209   ts=[1778132678750000000..1778132738250000000] → /Users/franciscome/git/research/takens-rs/datasets/rp/physical/binance/binance_BTC-USDC_ob_sync_20260507_064711.762/physical_w493925_b000012.png
+  [physical_w493925_b000013] N=230   ts=[1778132739000000000..1778132798750000000] → /Users/franciscome/git/research/takens-rs/datasets/rp/physical/binance/binance_BTC-USDC_ob_sync_20260507_064711.762/physical_w493925_b000013.png
+  [physical_w493925_b000014] N=240   ts=[1778132799000000000..1778132858750000000] → /Users/franciscome/git/research/takens-rs/datasets/rp/physical/binance/binance_BTC-USDC_ob_sync_20260507_064711.762/physical_w493925_b000014.png
+  [physical_w493925_b000015] N=240   ts=[1778132859000000000..1778132918750000000] → /Users/franciscome/git/research/takens-rs/datasets/rp/physical/binance/binance_BTC-USDC_ob_sync_20260507_064711.762/physical_w493925_b000015.png
+  [physical_w493925_b000016] N=210   ts=[1778132919000000000..1778132978750000000] → /Users/franciscome/git/research/takens-rs/datasets/rp/physical/binance/binance_BTC-USDC_ob_sync_20260507_064711.762/physical_w493925_b000016.png
+  [physical_w493925_b000017] N=228   ts=[1778132979000000000..1778133038750000000] → /Users/franciscome/git/research/takens-rs/datasets/rp/physical/binance/binance_BTC-USDC_ob_sync_20260507_064711.762/physical_w493925_b000017.png
+  [physical_w493925_b000018] N=229   ts=[1778133039000000000..1778133096750000000] → /Users/franciscome/git/research/takens-rs/datasets/rp/physical/binance/binance_BTC-USDC_ob_sync_20260507_064711.762/physical_w493925_b000018.png
+  [physical_w493925_b000019] N=171   ts=[1778133101750000000..1778133161500000000] → /Users/franciscome/git/research/takens-rs/datasets/rp/physical/binance/binance_BTC-USDC_ob_sync_20260507_064711.762/physical_w493925_b000019.png
+  [physical_w493925_b000020] N=240   ts=[1778133161750000000..1778133221500000000] → /Users/franciscome/git/research/takens-rs/datasets/rp/physical/binance/binance_BTC-USDC_ob_sync_20260507_064711.762/physical_w493925_b000020.png
+  [physical_w493925_b000021] N=235   ts=[1778133221750000000..1778133281500000000] → /Users/franciscome/git/research/takens-rs/datasets/rp/physical/binance/binance_BTC-USDC_ob_sync_20260507_064711.762/physical_w493925_b000021.png
+  [physical_w493925_b000022] N=158   ts=[1778133281750000000..1778133321750000000] → /Users/franciscome/git/research/takens-rs/datasets/rp/physical/binance/binance_BTC-USDC_ob_sync_20260507_064711.762/physical_w493925_b000022.png
+  [physical_w493925_b000023] N=229   ts=[1778133356000000000..1778133415750000000] → /Users/franciscome/git/research/takens-rs/datasets/rp/physical/binance/binance_BTC-USDC_ob_sync_20260507_064711.762/physical_w493925_b000023.png
+  [physical_w493925_b000024] N=240   ts=[1778133416000000000..1778133475750000000] → /Users/franciscome/git/research/takens-rs/datasets/rp/physical/binance/binance_BTC-USDC_ob_sync_20260507_064711.762/physical_w493925_b000024.png
+  [physical_w493925_b000025] N=240   ts=[1778133476000000000..1778133535750000000] → /Users/franciscome/git/research/takens-rs/datasets/rp/physical/binance/binance_BTC-USDC_ob_sync_20260507_064711.762/physical_w493925_b000025.png
+  [physical_w493925_b000026] N=236   ts=[1778133536000000000..1778133595750000000] → /Users/franciscome/git/research/takens-rs/datasets/rp/physical/binance/binance_BTC-USDC_ob_sync_20260507_064711.762/physical_w493925_b000026.png
+  [physical_w493926_b000000] N=240   ts=[1778133600000000000..1778133659750000000] → /Users/franciscome/git/research/takens-rs/datasets/rp/physical/binance/binance_BTC-USDC_ob_sync_20260507_064711.762/physical_w493926_b000000.png
+  [physical_w493926_b000001] N=240   ts=[1778133660000000000..1778133719750000000] → /Users/franciscome/git/research/takens-rs/datasets/rp/physical/binance/binance_BTC-USDC_ob_sync_20260507_064711.762/physical_w493926_b000001.png
+  [physical_w493926_b000002] N=201   ts=[1778133720000000000..1778133779750000000] → /Users/franciscome/git/research/takens-rs/datasets/rp/physical/binance/binance_BTC-USDC_ob_sync_20260507_064711.762/physical_w493926_b000002.png
+  [physical_w493926_b000003] N=240   ts=[1778133780000000000..1778133839750000000] → /Users/franciscome/git/research/takens-rs/datasets/rp/physical/binance/binance_BTC-USDC_ob_sync_20260507_064711.762/physical_w493926_b000003.png
+  [physical_w493926_b000004] N=234   ts=[1778133840000000000..1778133899500000000] → /Users/franciscome/git/research/takens-rs/datasets/rp/physical/binance/binance_BTC-USDC_ob_sync_20260507_064711.762/physical_w493926_b000004.png
+  [physical_w493926_b000005] N=207   ts=[1778133900000000000..1778133959750000000] → /Users/franciscome/git/research/takens-rs/datasets/rp/physical/binance/binance_BTC-USDC_ob_sync_20260507_064711.762/physical_w493926_b000005.png
+  [physical_w493926_b000006] N=104   ts=[1778133960000000000..1778134019750000000] → /Users/franciscome/git/research/takens-rs/datasets/rp/physical/binance/binance_BTC-USDC_ob_sync_20260507_064711.762/physical_w493926_b000006.png
+  [physical_w493926_b000007] N=220   ts=[1778134020000000000..1778134079750000000] → /Users/franciscome/git/research/takens-rs/datasets/rp/physical/binance/binance_BTC-USDC_ob_sync_20260507_064711.762/physical_w493926_b000007.png
+  [physical_w493926_b000008] N=228   ts=[1778134080000000000..1778134139750000000] → /Users/franciscome/git/research/takens-rs/datasets/rp/physical/binance/binance_BTC-USDC_ob_sync_20260507_064711.762/physical_w493926_b000008.png
+  [physical_w493926_b000009] N=233   ts=[1778134140000000000..1778134199750000000] → /Users/franciscome/git/research/takens-rs/datasets/rp/physical/binance/binance_BTC-USDC_ob_sync_20260507_064711.762/physical_w493926_b000009.png
+  [physical_w493926_b000010] N=235   ts=[1778134200000000000..1778134259750000000] → /Users/franciscome/git/research/takens-rs/datasets/rp/physical/binance/binance_BTC-USDC_ob_sync_20260507_064711.762/physical_w493926_b000010.png
+  [physical_w493926_b000011] N=239   ts=[1778134260000000000..1778134319750000000] → /Users/franciscome/git/research/takens-rs/datasets/rp/physical/binance/binance_BTC-USDC_ob_sync_20260507_064711.762/physical_w493926_b000011.png
+  [physical_w493926_b000012] N=202   ts=[1778134320000000000..1778134379750000000] → /Users/franciscome/git/research/takens-rs/datasets/rp/physical/binance/binance_BTC-USDC_ob_sync_20260507_064711.762/physical_w493926_b000012.png
+  [physical_w493926_b000013] N=240   ts=[1778134380000000000..1778134439750000000] → /Users/franciscome/git/research/takens-rs/datasets/rp/physical/binance/binance_BTC-USDC_ob_sync_20260507_064711.762/physical_w493926_b000013.png
+  [physical_w493926_b000014] N=240   ts=[1778134440000000000..1778134499750000000] → /Users/franciscome/git/research/takens-rs/datasets/rp/physical/binance/binance_BTC-USDC_ob_sync_20260507_064711.762/physical_w493926_b000014.png
+  [physical_w493926_b000015] N=174   ts=[1778134500000000000..1778134559750000000] → /Users/franciscome/git/research/takens-rs/datasets/rp/physical/binance/binance_BTC-USDC_ob_sync_20260507_064711.762/physical_w493926_b000015.png
+  [physical_w493926_b000016] N=236   ts=[1778134560000000000..1778134619750000000] → /Users/franciscome/git/research/takens-rs/datasets/rp/physical/binance/binance_BTC-USDC_ob_sync_20260507_064711.762/physical_w493926_b000016.png
+  [physical_w493926_b000017] N=174   ts=[1778134620000000000..1778134679750000000] → /Users/franciscome/git/research/takens-rs/datasets/rp/physical/binance/binance_BTC-USDC_ob_sync_20260507_064711.762/physical_w493926_b000017.png
+  [physical_w493926_b000018] N=240   ts=[1778134680000000000..1778134739750000000] → /Users/franciscome/git/research/takens-rs/datasets/rp/physical/binance/binance_BTC-USDC_ob_sync_20260507_064711.762/physical_w493926_b000018.png
+  [physical_w493926_b000019] N=240   ts=[1778134740000000000..1778134799750000000] → /Users/franciscome/git/research/takens-rs/datasets/rp/physical/binance/binance_BTC-USDC_ob_sync_20260507_064711.762/physical_w493926_b000019.png
+  [physical_w493926_b000020] N=232   ts=[1778134800000000000..1778134859750000000] → /Users/franciscome/git/research/takens-rs/datasets/rp/physical/binance/binance_BTC-USDC_ob_sync_20260507_064711.762/physical_w493926_b000020.png
+  [physical_w493926_b000021] N=209   ts=[1778134860000000000..1778134919750000000] → /Users/franciscome/git/research/takens-rs/datasets/rp/physical/binance/binance_BTC-USDC_ob_sync_20260507_064711.762/physical_w493926_b000021.png
+  [physical_w493926_b000022] N=219   ts=[1778134920000000000..1778134979750000000] → /Users/franciscome/git/research/takens-rs/datasets/rp/physical/binance/binance_BTC-USDC_ob_sync_20260507_064711.762/physical_w493926_b000022.png
+  [physical_w493926_b000023] N=240   ts=[1778134980000000000..1778135039750000000] → /Users/franciscome/git/research/takens-rs/datasets/rp/physical/binance/binance_BTC-USDC_ob_sync_20260507_064711.762/physical_w493926_b000023.png
+  [physical_w493926_b000024] N=240   ts=[1778135040000000000..1778135099750000000] → /Users/franciscome/git/research/takens-rs/datasets/rp/physical/binance/binance_BTC-USDC_ob_sync_20260507_064711.762/physical_w493926_b000024.png
+  [physical_w493926_b000025] N=164   ts=[1778135100000000000..1778135159750000000] → /Users/franciscome/git/research/takens-rs/datasets/rp/physical/binance/binance_BTC-USDC_ob_sync_20260507_064711.762/physical_w493926_b000025.png
+  [physical_w493926_b000026] N=240   ts=[1778135160000000000..1778135219750000000] → /Users/franciscome/git/research/takens-rs/datasets/rp/physical/binance/binance_BTC-USDC_ob_sync_20260507_064711.762/physical_w493926_b000026.png
+  [physical_w493926_b000027] N=239   ts=[1778135220000000000..1778135279750000000] → /Users/franciscome/git/research/takens-rs/datasets/rp/physical/binance/binance_BTC-USDC_ob_sync_20260507_064711.762/physical_w493926_b000027.png
+  [physical_w493926_b000028] N=223   ts=[1778135280000000000..1778135339750000000] → /Users/franciscome/git/research/takens-rs/datasets/rp/physical/binance/binance_BTC-USDC_ob_sync_20260507_064711.762/physical_w493926_b000028.png
+  [physical_w493926_b000029] N=237   ts=[1778135340000000000..1778135399750000000] → /Users/franciscome/git/research/takens-rs/datasets/rp/physical/binance/binance_BTC-USDC_ob_sync_20260507_064711.762/physical_w493926_b000029.png
+  [physical_w493926_b000030] N=240   ts=[1778135400000000000..1778135459750000000] → /Users/franciscome/git/research/takens-rs/datasets/rp/physical/binance/binance_BTC-USDC_ob_sync_20260507_064711.762/physical_w493926_b000030.png
+  [physical_w493926_b000031] N=228   ts=[1778135460000000000..1778135519750000000] → /Users/franciscome/git/research/takens-rs/datasets/rp/physical/binance/binance_BTC-USDC_ob_sync_20260507_064711.762/physical_w493926_b000031.png
+  [physical_w493926_b000032] N=235   ts=[1778135520000000000..1778135579750000000] → /Users/franciscome/git/research/takens-rs/datasets/rp/physical/binance/binance_BTC-USDC_ob_sync_20260507_064711.762/physical_w493926_b000032.png
+  [physical_w493926_b000033] N=236   ts=[1778135580000000000..1778135639750000000] → /Users/franciscome/git/research/takens-rs/datasets/rp/physical/binance/binance_BTC-USDC_ob_sync_20260507_064711.762/physical_w493926_b000033.png
+  [physical_w493926_b000034] N=174   ts=[1778135640000000000..1778135699750000000] → /Users/franciscome/git/research/takens-rs/datasets/rp/physical/binance/binance_BTC-USDC_ob_sync_20260507_064711.762/physical_w493926_b000034.png
+  [physical_w493926_b000035] N=217   ts=[1778135700000000000..1778135759750000000] → /Users/franciscome/git/research/takens-rs/datasets/rp/physical/binance/binance_BTC-USDC_ob_sync_20260507_064711.762/physical_w493926_b000035.png
+  [physical_w493926_b000036] N=217   ts=[1778135760000000000..1778135819750000000] → /Users/franciscome/git/research/takens-rs/datasets/rp/physical/binance/binance_BTC-USDC_ob_sync_20260507_064711.762/physical_w493926_b000036.png
+  [physical_w493926_b000037] N=238   ts=[1778135820000000000..1778135879750000000] → /Users/franciscome/git/research/takens-rs/datasets/rp/physical/binance/binance_BTC-USDC_ob_sync_20260507_064711.762/physical_w493926_b000037.png
+  [physical_w493926_b000038] N=240   ts=[1778135880000000000..1778135939750000000] → /Users/franciscome/git/research/takens-rs/datasets/rp/physical/binance/binance_BTC-USDC_ob_sync_20260507_064711.762/physical_w493926_b000038.png
+  [physical_w493926_b000039] N=240   ts=[1778135940000000000..1778135999750000000] → /Users/franciscome/git/research/takens-rs/datasets/rp/physical/binance/binance_BTC-USDC_ob_sync_20260507_064711.762/physical_w493926_b000039.png
+  [physical_w493926_b000040] N=239   ts=[1778136000000000000..1778136059750000000] → /Users/franciscome/git/research/takens-rs/datasets/rp/physical/binance/binance_BTC-USDC_ob_sync_20260507_064711.762/physical_w493926_b000040.png
+  [physical_w493926_b000041] N=240   ts=[1778136060000000000..1778136119750000000] → /Users/franciscome/git/research/takens-rs/datasets/rp/physical/binance/binance_BTC-USDC_ob_sync_20260507_064711.762/physical_w493926_b000041.png
+  [physical_w493926_b000042] N=213   ts=[1778136120000000000..1778136179750000000] → /Users/franciscome/git/research/takens-rs/datasets/rp/physical/binance/binance_BTC-USDC_ob_sync_20260507_064711.762/physical_w493926_b000042.png
+  [physical_w493926_b000043] N=238   ts=[1778136180000000000..1778136239750000000] → /Users/franciscome/git/research/takens-rs/datasets/rp/physical/binance/binance_BTC-USDC_ob_sync_20260507_064711.762/physical_w493926_b000043.png
+  [physical_w493926_b000044] N=239   ts=[1778136240000000000..1778136299750000000] → /Users/franciscome/git/research/takens-rs/datasets/rp/physical/binance/binance_BTC-USDC_ob_sync_20260507_064711.762/physical_w493926_b000044.png
+  [physical_w493926_b000045] N=228   ts=[1778136300000000000..1778136359750000000] → /Users/franciscome/git/research/takens-rs/datasets/rp/physical/binance/binance_BTC-USDC_ob_sync_20260507_064711.762/physical_w493926_b000045.png
+  [physical_w493926_b000046] N=240   ts=[1778136360000000000..1778136419750000000] → /Users/franciscome/git/research/takens-rs/datasets/rp/physical/binance/binance_BTC-USDC_ob_sync_20260507_064711.762/physical_w493926_b000046.png
+  [physical_w493926_b000047] N=47    ts=[1778136420000000000..1778136431500000000] → /Users/franciscome/git/research/takens-rs/datasets/rp/physical/binance/binance_BTC-USDC_ob_sync_20260507_064711.762/physical_w493926_b000047.png
+
+Done in 0.13s — 75 physical RPs saved to /Users/franciscome/git/research/takens-rs/datasets/rp/physical/binance/binance_BTC-USDC_ob_sync_20260507_064711.762
+[4] binance/binance_BTC-USDC_ob_sync_20260507_080211.564
+[1/5] Ingesting parquet: /Users/franciscome/git/research/takens-rs/datasets/raw/binance/orderbooks/binance_BTC-USDC_ob_sync_20260507_080211.564.parquet
+      18000 delta batches
+[2/5] Reconstructing book (depth=20)
+      15650 valid snapshots
+      76 buckets (physical 60s) — 76 eligible, 0 skipped (min=20 or library floor)
+  [physical_w493926_b000000] N=61    ts=[1778136454250000000..1778136484500000000] → /Users/franciscome/git/research/takens-rs/datasets/rp/physical/binance/binance_BTC-USDC_ob_sync_20260507_080211.564/physical_w493926_b000000.png
+  [physical_w493926_b000001] N=65    ts=[1778136523250000000..1778136583000000000] → /Users/franciscome/git/research/takens-rs/datasets/rp/physical/binance/binance_BTC-USDC_ob_sync_20260507_080211.564/physical_w493926_b000001.png
+  [physical_w493926_b000002] N=208   ts=[1778136583250000000..1778136643000000000] → /Users/franciscome/git/research/takens-rs/datasets/rp/physical/binance/binance_BTC-USDC_ob_sync_20260507_080211.564/physical_w493926_b000002.png
+  [physical_w493926_b000003] N=240   ts=[1778136643250000000..1778136703000000000] → /Users/franciscome/git/research/takens-rs/datasets/rp/physical/binance/binance_BTC-USDC_ob_sync_20260507_080211.564/physical_w493926_b000003.png
+  [physical_w493926_b000004] N=230   ts=[1778136703250000000..1778136763000000000] → /Users/franciscome/git/research/takens-rs/datasets/rp/physical/binance/binance_BTC-USDC_ob_sync_20260507_080211.564/physical_w493926_b000004.png
+  [physical_w493926_b000005] N=239   ts=[1778136763250000000..1778136823000000000] → /Users/franciscome/git/research/takens-rs/datasets/rp/physical/binance/binance_BTC-USDC_ob_sync_20260507_080211.564/physical_w493926_b000005.png
+  [physical_w493926_b000006] N=240   ts=[1778136823250000000..1778136883000000000] → /Users/franciscome/git/research/takens-rs/datasets/rp/physical/binance/binance_BTC-USDC_ob_sync_20260507_080211.564/physical_w493926_b000006.png
+  [physical_w493926_b000007] N=203   ts=[1778136883250000000..1778136943000000000] → /Users/franciscome/git/research/takens-rs/datasets/rp/physical/binance/binance_BTC-USDC_ob_sync_20260507_080211.564/physical_w493926_b000007.png
+  [physical_w493926_b000008] N=240   ts=[1778136943250000000..1778137003000000000] → /Users/franciscome/git/research/takens-rs/datasets/rp/physical/binance/binance_BTC-USDC_ob_sync_20260507_080211.564/physical_w493926_b000008.png
+  [physical_w493926_b000009] N=228   ts=[1778137003250000000..1778137063000000000] → /Users/franciscome/git/research/takens-rs/datasets/rp/physical/binance/binance_BTC-USDC_ob_sync_20260507_080211.564/physical_w493926_b000009.png
+  [physical_w493926_b000010] N=205   ts=[1778137063250000000..1778137114250000000] → /Users/franciscome/git/research/takens-rs/datasets/rp/physical/binance/binance_BTC-USDC_ob_sync_20260507_080211.564/physical_w493926_b000010.png
+  [physical_w493926_b000011] N=239   ts=[1778137123500000000..1778137183250000000] → /Users/franciscome/git/research/takens-rs/datasets/rp/physical/binance/binance_BTC-USDC_ob_sync_20260507_080211.564/physical_w493926_b000011.png
+  [physical_w493926_b000012] N=48    ts=[1778137183500000000..1778137199750000000] [trunc@parquet-boundary] → /Users/franciscome/git/research/takens-rs/datasets/rp/physical/binance/binance_BTC-USDC_ob_sync_20260507_080211.564/physical_w493926_b000012.png
+  [physical_w493927_b000000] N=239   ts=[1778137200000000000..1778137259750000000] → /Users/franciscome/git/research/takens-rs/datasets/rp/physical/binance/binance_BTC-USDC_ob_sync_20260507_080211.564/physical_w493927_b000000.png
+  [physical_w493927_b000001] N=101   ts=[1778137260250000000..1778137320000000000] → /Users/franciscome/git/research/takens-rs/datasets/rp/physical/binance/binance_BTC-USDC_ob_sync_20260507_080211.564/physical_w493927_b000001.png
+  [physical_w493927_b000002] N=228   ts=[1778137320250000000..1778137380000000000] → /Users/franciscome/git/research/takens-rs/datasets/rp/physical/binance/binance_BTC-USDC_ob_sync_20260507_080211.564/physical_w493927_b000002.png
+  [physical_w493927_b000003] N=240   ts=[1778137380250000000..1778137440000000000] → /Users/franciscome/git/research/takens-rs/datasets/rp/physical/binance/binance_BTC-USDC_ob_sync_20260507_080211.564/physical_w493927_b000003.png
+  [physical_w493927_b000004] N=233   ts=[1778137440250000000..1778137500000000000] → /Users/franciscome/git/research/takens-rs/datasets/rp/physical/binance/binance_BTC-USDC_ob_sync_20260507_080211.564/physical_w493927_b000004.png
+  [physical_w493927_b000005] N=219   ts=[1778137500250000000..1778137560000000000] → /Users/franciscome/git/research/takens-rs/datasets/rp/physical/binance/binance_BTC-USDC_ob_sync_20260507_080211.564/physical_w493927_b000005.png
+  [physical_w493927_b000006] N=240   ts=[1778137560250000000..1778137620000000000] → /Users/franciscome/git/research/takens-rs/datasets/rp/physical/binance/binance_BTC-USDC_ob_sync_20260507_080211.564/physical_w493927_b000006.png
+  [physical_w493927_b000007] N=239   ts=[1778137620250000000..1778137680000000000] → /Users/franciscome/git/research/takens-rs/datasets/rp/physical/binance/binance_BTC-USDC_ob_sync_20260507_080211.564/physical_w493927_b000007.png
+  [physical_w493927_b000008] N=235   ts=[1778137680250000000..1778137740000000000] → /Users/franciscome/git/research/takens-rs/datasets/rp/physical/binance/binance_BTC-USDC_ob_sync_20260507_080211.564/physical_w493927_b000008.png
+  [physical_w493927_b000009] N=233   ts=[1778137740250000000..1778137800000000000] → /Users/franciscome/git/research/takens-rs/datasets/rp/physical/binance/binance_BTC-USDC_ob_sync_20260507_080211.564/physical_w493927_b000009.png
+  [physical_w493927_b000010] N=235   ts=[1778137800250000000..1778137860000000000] → /Users/franciscome/git/research/takens-rs/datasets/rp/physical/binance/binance_BTC-USDC_ob_sync_20260507_080211.564/physical_w493927_b000010.png
+  [physical_w493927_b000011] N=233   ts=[1778137860250000000..1778137920000000000] → /Users/franciscome/git/research/takens-rs/datasets/rp/physical/binance/binance_BTC-USDC_ob_sync_20260507_080211.564/physical_w493927_b000011.png
+  [physical_w493927_b000012] N=240   ts=[1778137920250000000..1778137980000000000] → /Users/franciscome/git/research/takens-rs/datasets/rp/physical/binance/binance_BTC-USDC_ob_sync_20260507_080211.564/physical_w493927_b000012.png
+  [physical_w493927_b000013] N=233   ts=[1778137980250000000..1778138040000000000] → /Users/franciscome/git/research/takens-rs/datasets/rp/physical/binance/binance_BTC-USDC_ob_sync_20260507_080211.564/physical_w493927_b000013.png
+  [physical_w493927_b000014] N=135   ts=[1778138040250000000..1778138100000000000] → /Users/franciscome/git/research/takens-rs/datasets/rp/physical/binance/binance_BTC-USDC_ob_sync_20260507_080211.564/physical_w493927_b000014.png
+  [physical_w493927_b000015] N=238   ts=[1778138100250000000..1778138160000000000] → /Users/franciscome/git/research/takens-rs/datasets/rp/physical/binance/binance_BTC-USDC_ob_sync_20260507_080211.564/physical_w493927_b000015.png
+  [physical_w493927_b000016] N=225   ts=[1778138162000000000..1778138221750000000] → /Users/franciscome/git/research/takens-rs/datasets/rp/physical/binance/binance_BTC-USDC_ob_sync_20260507_080211.564/physical_w493927_b000016.png
+  [physical_w493927_b000017] N=240   ts=[1778138222000000000..1778138281750000000] → /Users/franciscome/git/research/takens-rs/datasets/rp/physical/binance/binance_BTC-USDC_ob_sync_20260507_080211.564/physical_w493927_b000017.png
+  [physical_w493927_b000018] N=224   ts=[1778138282000000000..1778138341750000000] → /Users/franciscome/git/research/takens-rs/datasets/rp/physical/binance/binance_BTC-USDC_ob_sync_20260507_080211.564/physical_w493927_b000018.png
+  [physical_w493927_b000019] N=240   ts=[1778138342000000000..1778138401750000000] → /Users/franciscome/git/research/takens-rs/datasets/rp/physical/binance/binance_BTC-USDC_ob_sync_20260507_080211.564/physical_w493927_b000019.png
+  [physical_w493927_b000020] N=168   ts=[1778138402000000000..1778138461000000000] → /Users/franciscome/git/research/takens-rs/datasets/rp/physical/binance/binance_BTC-USDC_ob_sync_20260507_080211.564/physical_w493927_b000020.png
+  [physical_w493927_b000021] N=226   ts=[1778138462250000000..1778138522000000000] → /Users/franciscome/git/research/takens-rs/datasets/rp/physical/binance/binance_BTC-USDC_ob_sync_20260507_080211.564/physical_w493927_b000021.png
+  [physical_w493927_b000022] N=225   ts=[1778138522250000000..1778138582000000000] → /Users/franciscome/git/research/takens-rs/datasets/rp/physical/binance/binance_BTC-USDC_ob_sync_20260507_080211.564/physical_w493927_b000022.png
+  [physical_w493927_b000023] N=240   ts=[1778138582250000000..1778138642000000000] → /Users/franciscome/git/research/takens-rs/datasets/rp/physical/binance/binance_BTC-USDC_ob_sync_20260507_080211.564/physical_w493927_b000023.png
+  [physical_w493927_b000024] N=230   ts=[1778138642250000000..1778138702000000000] → /Users/franciscome/git/research/takens-rs/datasets/rp/physical/binance/binance_BTC-USDC_ob_sync_20260507_080211.564/physical_w493927_b000024.png
+  [physical_w493927_b000025] N=233   ts=[1778138702250000000..1778138762000000000] → /Users/franciscome/git/research/takens-rs/datasets/rp/physical/binance/binance_BTC-USDC_ob_sync_20260507_080211.564/physical_w493927_b000025.png
+  [physical_w493927_b000026] N=240   ts=[1778138762250000000..1778138822000000000] → /Users/franciscome/git/research/takens-rs/datasets/rp/physical/binance/binance_BTC-USDC_ob_sync_20260507_080211.564/physical_w493927_b000026.png
+  [physical_w493927_b000027] N=178   ts=[1778138822250000000..1778138882000000000] → /Users/franciscome/git/research/takens-rs/datasets/rp/physical/binance/binance_BTC-USDC_ob_sync_20260507_080211.564/physical_w493927_b000027.png
+  [physical_w493927_b000028] N=227   ts=[1778138882250000000..1778138942000000000] → /Users/franciscome/git/research/takens-rs/datasets/rp/physical/binance/binance_BTC-USDC_ob_sync_20260507_080211.564/physical_w493927_b000028.png
+  [physical_w493927_b000029] N=240   ts=[1778138942250000000..1778139002000000000] → /Users/franciscome/git/research/takens-rs/datasets/rp/physical/binance/binance_BTC-USDC_ob_sync_20260507_080211.564/physical_w493927_b000029.png
+  [physical_w493927_b000030] N=229   ts=[1778139002250000000..1778139062000000000] → /Users/franciscome/git/research/takens-rs/datasets/rp/physical/binance/binance_BTC-USDC_ob_sync_20260507_080211.564/physical_w493927_b000030.png
+  [physical_w493927_b000031] N=186   ts=[1778139062250000000..1778139122000000000] → /Users/franciscome/git/research/takens-rs/datasets/rp/physical/binance/binance_BTC-USDC_ob_sync_20260507_080211.564/physical_w493927_b000031.png
+  [physical_w493927_b000032] N=240   ts=[1778139122250000000..1778139182000000000] → /Users/franciscome/git/research/takens-rs/datasets/rp/physical/binance/binance_BTC-USDC_ob_sync_20260507_080211.564/physical_w493927_b000032.png
+  [physical_w493927_b000033] N=212   ts=[1778139182250000000..1778139242000000000] → /Users/franciscome/git/research/takens-rs/datasets/rp/physical/binance/binance_BTC-USDC_ob_sync_20260507_080211.564/physical_w493927_b000033.png
+  [physical_w493927_b000034] N=214   ts=[1778139242250000000..1778139302000000000] → /Users/franciscome/git/research/takens-rs/datasets/rp/physical/binance/binance_BTC-USDC_ob_sync_20260507_080211.564/physical_w493927_b000034.png
+  [physical_w493927_b000035] N=204   ts=[1778139302250000000..1778139361750000000] → /Users/franciscome/git/research/takens-rs/datasets/rp/physical/binance/binance_BTC-USDC_ob_sync_20260507_080211.564/physical_w493927_b000035.png
+  [physical_w493927_b000036] N=227   ts=[1778139362250000000..1778139422000000000] → /Users/franciscome/git/research/takens-rs/datasets/rp/physical/binance/binance_BTC-USDC_ob_sync_20260507_080211.564/physical_w493927_b000036.png
+  [physical_w493927_b000037] N=232   ts=[1778139422250000000..1778139481750000000] → /Users/franciscome/git/research/takens-rs/datasets/rp/physical/binance/binance_BTC-USDC_ob_sync_20260507_080211.564/physical_w493927_b000037.png
+  [physical_w493927_b000038] N=227   ts=[1778139482250000000..1778139542000000000] → /Users/franciscome/git/research/takens-rs/datasets/rp/physical/binance/binance_BTC-USDC_ob_sync_20260507_080211.564/physical_w493927_b000038.png
+  [physical_w493927_b000039] N=240   ts=[1778139542250000000..1778139602000000000] → /Users/franciscome/git/research/takens-rs/datasets/rp/physical/binance/binance_BTC-USDC_ob_sync_20260507_080211.564/physical_w493927_b000039.png
+  [physical_w493927_b000040] N=240   ts=[1778139602250000000..1778139662000000000] → /Users/franciscome/git/research/takens-rs/datasets/rp/physical/binance/binance_BTC-USDC_ob_sync_20260507_080211.564/physical_w493927_b000040.png
+  [physical_w493927_b000041] N=240   ts=[1778139662250000000..1778139722000000000] → /Users/franciscome/git/research/takens-rs/datasets/rp/physical/binance/binance_BTC-USDC_ob_sync_20260507_080211.564/physical_w493927_b000041.png
+  [physical_w493927_b000042] N=222   ts=[1778139722250000000..1778139782000000000] → /Users/franciscome/git/research/takens-rs/datasets/rp/physical/binance/binance_BTC-USDC_ob_sync_20260507_080211.564/physical_w493927_b000042.png
+  [physical_w493927_b000043] N=224   ts=[1778139782250000000..1778139842000000000] → /Users/franciscome/git/research/takens-rs/datasets/rp/physical/binance/binance_BTC-USDC_ob_sync_20260507_080211.564/physical_w493927_b000043.png
+  [physical_w493927_b000044] N=237   ts=[1778139842250000000..1778139902000000000] → /Users/franciscome/git/research/takens-rs/datasets/rp/physical/binance/binance_BTC-USDC_ob_sync_20260507_080211.564/physical_w493927_b000044.png
+  [physical_w493927_b000045] N=191   ts=[1778139902250000000..1778139962000000000] → /Users/franciscome/git/research/takens-rs/datasets/rp/physical/binance/binance_BTC-USDC_ob_sync_20260507_080211.564/physical_w493927_b000045.png
+  [physical_w493927_b000046] N=168   ts=[1778139962250000000..1778140021250000000] → /Users/franciscome/git/research/takens-rs/datasets/rp/physical/binance/binance_BTC-USDC_ob_sync_20260507_080211.564/physical_w493927_b000046.png
+  [physical_w493927_b000047] N=156   ts=[1778140022500000000..1778140082250000000] → /Users/franciscome/git/research/takens-rs/datasets/rp/physical/binance/binance_BTC-USDC_ob_sync_20260507_080211.564/physical_w493927_b000047.png
+  [physical_w493927_b000048] N=203   ts=[1778140082500000000..1778140142250000000] → /Users/franciscome/git/research/takens-rs/datasets/rp/physical/binance/binance_BTC-USDC_ob_sync_20260507_080211.564/physical_w493927_b000048.png
+  [physical_w493927_b000049] N=150   ts=[1778140142500000000..1778140202250000000] → /Users/franciscome/git/research/takens-rs/datasets/rp/physical/binance/binance_BTC-USDC_ob_sync_20260507_080211.564/physical_w493927_b000049.png
+  [physical_w493927_b000050] N=153   ts=[1778140202500000000..1778140250500000000] → /Users/franciscome/git/research/takens-rs/datasets/rp/physical/binance/binance_BTC-USDC_ob_sync_20260507_080211.564/physical_w493927_b000050.png
+  [physical_w493927_b000051] N=137   ts=[1778140262750000000..1778140317250000000] → /Users/franciscome/git/research/takens-rs/datasets/rp/physical/binance/binance_BTC-USDC_ob_sync_20260507_080211.564/physical_w493927_b000051.png
+  [physical_w493927_b000052] N=163   ts=[1778140324500000000..1778140384250000000] → /Users/franciscome/git/research/takens-rs/datasets/rp/physical/binance/binance_BTC-USDC_ob_sync_20260507_080211.564/physical_w493927_b000052.png
+  [physical_w493927_b000053] N=237   ts=[1778140384500000000..1778140444250000000] → /Users/franciscome/git/research/takens-rs/datasets/rp/physical/binance/binance_BTC-USDC_ob_sync_20260507_080211.564/physical_w493927_b000053.png
+  [physical_w493927_b000054] N=194   ts=[1778140444500000000..1778140504250000000] → /Users/franciscome/git/research/takens-rs/datasets/rp/physical/binance/binance_BTC-USDC_ob_sync_20260507_080211.564/physical_w493927_b000054.png
+  [physical_w493927_b000055] N=237   ts=[1778140504500000000..1778140564250000000] → /Users/franciscome/git/research/takens-rs/datasets/rp/physical/binance/binance_BTC-USDC_ob_sync_20260507_080211.564/physical_w493927_b000055.png
+  [physical_w493927_b000056] N=210   ts=[1778140564500000000..1778140624250000000] → /Users/franciscome/git/research/takens-rs/datasets/rp/physical/binance/binance_BTC-USDC_ob_sync_20260507_080211.564/physical_w493927_b000056.png
+  [physical_w493927_b000057] N=239   ts=[1778140624500000000..1778140684250000000] → /Users/franciscome/git/research/takens-rs/datasets/rp/physical/binance/binance_BTC-USDC_ob_sync_20260507_080211.564/physical_w493927_b000057.png
+  [physical_w493927_b000058] N=239   ts=[1778140684500000000..1778140744250000000] → /Users/franciscome/git/research/takens-rs/datasets/rp/physical/binance/binance_BTC-USDC_ob_sync_20260507_080211.564/physical_w493927_b000058.png
+  [physical_w493927_b000059] N=141   ts=[1778140744500000000..1778140799750000000] [trunc@parquet-boundary] → /Users/franciscome/git/research/takens-rs/datasets/rp/physical/binance/binance_BTC-USDC_ob_sync_20260507_080211.564/physical_w493927_b000059.png
+  [physical_w493928_b000000] N=87    ts=[1778140800000000000..1778140859750000000] → /Users/franciscome/git/research/takens-rs/datasets/rp/physical/binance/binance_BTC-USDC_ob_sync_20260507_080211.564/physical_w493928_b000000.png
+  [physical_w493928_b000001] N=226   ts=[1778140860000000000..1778140919500000000] → /Users/franciscome/git/research/takens-rs/datasets/rp/physical/binance/binance_BTC-USDC_ob_sync_20260507_080211.564/physical_w493928_b000001.png
+  [physical_w493928_b000002] N=42    ts=[1778140920250000000..1778140931500000000] → /Users/franciscome/git/research/takens-rs/datasets/rp/physical/binance/binance_BTC-USDC_ob_sync_20260507_080211.564/physical_w493928_b000002.png
+
+Done in 0.12s — 76 physical RPs saved to /Users/franciscome/git/research/takens-rs/datasets/rp/physical/binance/binance_BTC-USDC_ob_sync_20260507_080211.564
+[5] binance/binance_BTC-USDC_ob_sync_20260507_091711.717
+[1/5] Ingesting parquet: /Users/franciscome/git/research/takens-rs/datasets/raw/binance/orderbooks/binance_BTC-USDC_ob_sync_20260507_091711.717.parquet
+      18000 delta batches
+[2/5] Reconstructing book (depth=20)
+      16739 valid snapshots
+      76 buckets (physical 60s) — 76 eligible, 0 skipped (min=20 or library floor)
+  [physical_w493928_b000000] N=167   ts=[1778140933500000000..1778140990500000000] → /Users/franciscome/git/research/takens-rs/datasets/rp/physical/binance/binance_BTC-USDC_ob_sync_20260507_091711.717/physical_w493928_b000000.png
+  [physical_w493928_b000001] N=230   ts=[1778141007750000000..1778141067500000000] → /Users/franciscome/git/research/takens-rs/datasets/rp/physical/binance/binance_BTC-USDC_ob_sync_20260507_091711.717/physical_w493928_b000001.png
+  [physical_w493928_b000002] N=213   ts=[1778141067750000000..1778141127500000000] → /Users/franciscome/git/research/takens-rs/datasets/rp/physical/binance/binance_BTC-USDC_ob_sync_20260507_091711.717/physical_w493928_b000002.png
+  [physical_w493928_b000003] N=225   ts=[1778141127750000000..1778141186500000000] → /Users/franciscome/git/research/takens-rs/datasets/rp/physical/binance/binance_BTC-USDC_ob_sync_20260507_091711.717/physical_w493928_b000003.png
+  [physical_w493928_b000004] N=229   ts=[1778141189500000000..1778141249250000000] → /Users/franciscome/git/research/takens-rs/datasets/rp/physical/binance/binance_BTC-USDC_ob_sync_20260507_091711.717/physical_w493928_b000004.png
+  [physical_w493928_b000005] N=224   ts=[1778141249500000000..1778141309250000000] → /Users/franciscome/git/research/takens-rs/datasets/rp/physical/binance/binance_BTC-USDC_ob_sync_20260507_091711.717/physical_w493928_b000005.png
+  [physical_w493928_b000006] N=211   ts=[1778141309500000000..1778141369250000000] → /Users/franciscome/git/research/takens-rs/datasets/rp/physical/binance/binance_BTC-USDC_ob_sync_20260507_091711.717/physical_w493928_b000006.png
+  [physical_w493928_b000007] N=212   ts=[1778141369500000000..1778141429250000000] → /Users/franciscome/git/research/takens-rs/datasets/rp/physical/binance/binance_BTC-USDC_ob_sync_20260507_091711.717/physical_w493928_b000007.png
+  [physical_w493928_b000008] N=190   ts=[1778141429500000000..1778141489250000000] → /Users/franciscome/git/research/takens-rs/datasets/rp/physical/binance/binance_BTC-USDC_ob_sync_20260507_091711.717/physical_w493928_b000008.png
+  [physical_w493928_b000009] N=239   ts=[1778141489500000000..1778141549250000000] → /Users/franciscome/git/research/takens-rs/datasets/rp/physical/binance/binance_BTC-USDC_ob_sync_20260507_091711.717/physical_w493928_b000009.png
+  [physical_w493928_b000010] N=234   ts=[1778141549500000000..1778141609250000000] → /Users/franciscome/git/research/takens-rs/datasets/rp/physical/binance/binance_BTC-USDC_ob_sync_20260507_091711.717/physical_w493928_b000010.png
+  [physical_w493928_b000011] N=233   ts=[1778141609500000000..1778141669250000000] → /Users/franciscome/git/research/takens-rs/datasets/rp/physical/binance/binance_BTC-USDC_ob_sync_20260507_091711.717/physical_w493928_b000011.png
+  [physical_w493928_b000012] N=202   ts=[1778141669500000000..1778141729250000000] → /Users/franciscome/git/research/takens-rs/datasets/rp/physical/binance/binance_BTC-USDC_ob_sync_20260507_091711.717/physical_w493928_b000012.png
+  [physical_w493928_b000013] N=238   ts=[1778141729500000000..1778141789250000000] → /Users/franciscome/git/research/takens-rs/datasets/rp/physical/binance/binance_BTC-USDC_ob_sync_20260507_091711.717/physical_w493928_b000013.png
+  [physical_w493928_b000014] N=240   ts=[1778141789500000000..1778141849250000000] → /Users/franciscome/git/research/takens-rs/datasets/rp/physical/binance/binance_BTC-USDC_ob_sync_20260507_091711.717/physical_w493928_b000014.png
+  [physical_w493928_b000015] N=194   ts=[1778141849500000000..1778141909250000000] → /Users/franciscome/git/research/takens-rs/datasets/rp/physical/binance/binance_BTC-USDC_ob_sync_20260507_091711.717/physical_w493928_b000015.png
+  [physical_w493928_b000016] N=238   ts=[1778141909500000000..1778141969250000000] → /Users/franciscome/git/research/takens-rs/datasets/rp/physical/binance/binance_BTC-USDC_ob_sync_20260507_091711.717/physical_w493928_b000016.png
+  [physical_w493928_b000017] N=198   ts=[1778141969500000000..1778142029250000000] → /Users/franciscome/git/research/takens-rs/datasets/rp/physical/binance/binance_BTC-USDC_ob_sync_20260507_091711.717/physical_w493928_b000017.png
+  [physical_w493928_b000018] N=240   ts=[1778142029500000000..1778142089250000000] → /Users/franciscome/git/research/takens-rs/datasets/rp/physical/binance/binance_BTC-USDC_ob_sync_20260507_091711.717/physical_w493928_b000018.png
+  [physical_w493928_b000019] N=240   ts=[1778142089500000000..1778142149250000000] → /Users/franciscome/git/research/takens-rs/datasets/rp/physical/binance/binance_BTC-USDC_ob_sync_20260507_091711.717/physical_w493928_b000019.png
+  [physical_w493928_b000020] N=240   ts=[1778142149500000000..1778142209250000000] → /Users/franciscome/git/research/takens-rs/datasets/rp/physical/binance/binance_BTC-USDC_ob_sync_20260507_091711.717/physical_w493928_b000020.png
+  [physical_w493928_b000021] N=233   ts=[1778142209500000000..1778142269250000000] → /Users/franciscome/git/research/takens-rs/datasets/rp/physical/binance/binance_BTC-USDC_ob_sync_20260507_091711.717/physical_w493928_b000021.png
+  [physical_w493928_b000022] N=208   ts=[1778142269500000000..1778142329250000000] → /Users/franciscome/git/research/takens-rs/datasets/rp/physical/binance/binance_BTC-USDC_ob_sync_20260507_091711.717/physical_w493928_b000022.png
+  [physical_w493928_b000023] N=216   ts=[1778142329500000000..1778142389000000000] → /Users/franciscome/git/research/takens-rs/datasets/rp/physical/binance/binance_BTC-USDC_ob_sync_20260507_091711.717/physical_w493928_b000023.png
+  [physical_w493928_b000024] N=239   ts=[1778142389500000000..1778142449250000000] → /Users/franciscome/git/research/takens-rs/datasets/rp/physical/binance/binance_BTC-USDC_ob_sync_20260507_091711.717/physical_w493928_b000024.png
+  [physical_w493928_b000025] N=204   ts=[1778142449500000000..1778142509250000000] → /Users/franciscome/git/research/takens-rs/datasets/rp/physical/binance/binance_BTC-USDC_ob_sync_20260507_091711.717/physical_w493928_b000025.png
+  [physical_w493928_b000026] N=240   ts=[1778142509500000000..1778142569250000000] → /Users/franciscome/git/research/takens-rs/datasets/rp/physical/binance/binance_BTC-USDC_ob_sync_20260507_091711.717/physical_w493928_b000026.png
+  [physical_w493928_b000027] N=240   ts=[1778142569500000000..1778142629250000000] → /Users/franciscome/git/research/takens-rs/datasets/rp/physical/binance/binance_BTC-USDC_ob_sync_20260507_091711.717/physical_w493928_b000027.png
+  [physical_w493928_b000028] N=210   ts=[1778142629500000000..1778142689250000000] → /Users/franciscome/git/research/takens-rs/datasets/rp/physical/binance/binance_BTC-USDC_ob_sync_20260507_091711.717/physical_w493928_b000028.png
+  [physical_w493928_b000029] N=159   ts=[1778142689500000000..1778142749250000000] → /Users/franciscome/git/research/takens-rs/datasets/rp/physical/binance/binance_BTC-USDC_ob_sync_20260507_091711.717/physical_w493928_b000029.png
+  [physical_w493928_b000030] N=137   ts=[1778142749500000000..1778142808500000000] → /Users/franciscome/git/research/takens-rs/datasets/rp/physical/binance/binance_BTC-USDC_ob_sync_20260507_091711.717/physical_w493928_b000030.png
+  [physical_w493928_b000031] N=225   ts=[1778142814250000000..1778142874000000000] → /Users/franciscome/git/research/takens-rs/datasets/rp/physical/binance/binance_BTC-USDC_ob_sync_20260507_091711.717/physical_w493928_b000031.png
+  [physical_w493928_b000032] N=200   ts=[1778142874250000000..1778142934000000000] → /Users/franciscome/git/research/takens-rs/datasets/rp/physical/binance/binance_BTC-USDC_ob_sync_20260507_091711.717/physical_w493928_b000032.png
+  [physical_w493928_b000033] N=203   ts=[1778142934250000000..1778142994000000000] → /Users/franciscome/git/research/takens-rs/datasets/rp/physical/binance/binance_BTC-USDC_ob_sync_20260507_091711.717/physical_w493928_b000033.png
+  [physical_w493928_b000034] N=240   ts=[1778142994250000000..1778143054000000000] → /Users/franciscome/git/research/takens-rs/datasets/rp/physical/binance/binance_BTC-USDC_ob_sync_20260507_091711.717/physical_w493928_b000034.png
+  [physical_w493928_b000035] N=233   ts=[1778143054250000000..1778143114000000000] → /Users/franciscome/git/research/takens-rs/datasets/rp/physical/binance/binance_BTC-USDC_ob_sync_20260507_091711.717/physical_w493928_b000035.png
+  [physical_w493928_b000036] N=239   ts=[1778143114250000000..1778143174000000000] → /Users/franciscome/git/research/takens-rs/datasets/rp/physical/binance/binance_BTC-USDC_ob_sync_20260507_091711.717/physical_w493928_b000036.png
+  [physical_w493928_b000037] N=240   ts=[1778143174250000000..1778143234000000000] → /Users/franciscome/git/research/takens-rs/datasets/rp/physical/binance/binance_BTC-USDC_ob_sync_20260507_091711.717/physical_w493928_b000037.png
+  [physical_w493928_b000038] N=234   ts=[1778143234250000000..1778143294000000000] → /Users/franciscome/git/research/takens-rs/datasets/rp/physical/binance/binance_BTC-USDC_ob_sync_20260507_091711.717/physical_w493928_b000038.png
+  [physical_w493928_b000039] N=202   ts=[1778143294250000000..1778143354000000000] → /Users/franciscome/git/research/takens-rs/datasets/rp/physical/binance/binance_BTC-USDC_ob_sync_20260507_091711.717/physical_w493928_b000039.png
+  [physical_w493928_b000040] N=231   ts=[1778143354250000000..1778143414000000000] → /Users/franciscome/git/research/takens-rs/datasets/rp/physical/binance/binance_BTC-USDC_ob_sync_20260507_091711.717/physical_w493928_b000040.png
+  [physical_w493928_b000041] N=236   ts=[1778143414250000000..1778143474000000000] → /Users/franciscome/git/research/takens-rs/datasets/rp/physical/binance/binance_BTC-USDC_ob_sync_20260507_091711.717/physical_w493928_b000041.png
+  [physical_w493928_b000042] N=185   ts=[1778143474250000000..1778143534000000000] → /Users/franciscome/git/research/takens-rs/datasets/rp/physical/binance/binance_BTC-USDC_ob_sync_20260507_091711.717/physical_w493928_b000042.png
+  [physical_w493928_b000043] N=240   ts=[1778143534250000000..1778143594000000000] → /Users/franciscome/git/research/takens-rs/datasets/rp/physical/binance/binance_BTC-USDC_ob_sync_20260507_091711.717/physical_w493928_b000043.png
+  [physical_w493928_b000044] N=172   ts=[1778143594250000000..1778143654000000000] → /Users/franciscome/git/research/takens-rs/datasets/rp/physical/binance/binance_BTC-USDC_ob_sync_20260507_091711.717/physical_w493928_b000044.png
+  [physical_w493928_b000045] N=240   ts=[1778143654250000000..1778143714000000000] → /Users/franciscome/git/research/takens-rs/datasets/rp/physical/binance/binance_BTC-USDC_ob_sync_20260507_091711.717/physical_w493928_b000045.png
+  [physical_w493928_b000046] N=240   ts=[1778143714250000000..1778143774000000000] → /Users/franciscome/git/research/takens-rs/datasets/rp/physical/binance/binance_BTC-USDC_ob_sync_20260507_091711.717/physical_w493928_b000046.png
+  [physical_w493928_b000047] N=240   ts=[1778143774250000000..1778143834000000000] → /Users/franciscome/git/research/takens-rs/datasets/rp/physical/binance/binance_BTC-USDC_ob_sync_20260507_091711.717/physical_w493928_b000047.png
+  [physical_w493928_b000048] N=240   ts=[1778143834250000000..1778143894000000000] → /Users/franciscome/git/research/takens-rs/datasets/rp/physical/binance/binance_BTC-USDC_ob_sync_20260507_091711.717/physical_w493928_b000048.png
+  [physical_w493928_b000049] N=240   ts=[1778143894250000000..1778143954000000000] → /Users/franciscome/git/research/takens-rs/datasets/rp/physical/binance/binance_BTC-USDC_ob_sync_20260507_091711.717/physical_w493928_b000049.png
+  [physical_w493928_b000050] N=239   ts=[1778143954250000000..1778144014000000000] → /Users/franciscome/git/research/takens-rs/datasets/rp/physical/binance/binance_BTC-USDC_ob_sync_20260507_091711.717/physical_w493928_b000050.png
+  [physical_w493928_b000051] N=233   ts=[1778144014250000000..1778144074000000000] → /Users/franciscome/git/research/takens-rs/datasets/rp/physical/binance/binance_BTC-USDC_ob_sync_20260507_091711.717/physical_w493928_b000051.png
+  [physical_w493928_b000052] N=233   ts=[1778144074250000000..1778144134000000000] → /Users/franciscome/git/research/takens-rs/datasets/rp/physical/binance/binance_BTC-USDC_ob_sync_20260507_091711.717/physical_w493928_b000052.png
+  [physical_w493928_b000053] N=220   ts=[1778144134250000000..1778144194000000000] → /Users/franciscome/git/research/takens-rs/datasets/rp/physical/binance/binance_BTC-USDC_ob_sync_20260507_091711.717/physical_w493928_b000053.png
+  [physical_w493928_b000054] N=225   ts=[1778144194250000000..1778144254000000000] → /Users/franciscome/git/research/takens-rs/datasets/rp/physical/binance/binance_BTC-USDC_ob_sync_20260507_091711.717/physical_w493928_b000054.png
+  [physical_w493928_b000055] N=206   ts=[1778144254250000000..1778144314000000000] → /Users/franciscome/git/research/takens-rs/datasets/rp/physical/binance/binance_BTC-USDC_ob_sync_20260507_091711.717/physical_w493928_b000055.png
+  [physical_w493928_b000056] N=240   ts=[1778144314250000000..1778144374000000000] → /Users/franciscome/git/research/takens-rs/datasets/rp/physical/binance/binance_BTC-USDC_ob_sync_20260507_091711.717/physical_w493928_b000056.png
+  [physical_w493928_b000057] N=103   ts=[1778144374250000000..1778144399750000000] [trunc@parquet-boundary] → /Users/franciscome/git/research/takens-rs/datasets/rp/physical/binance/binance_BTC-USDC_ob_sync_20260507_091711.717/physical_w493928_b000057.png
+  [physical_w493929_b000000] N=234   ts=[1778144400000000000..1778144459750000000] → /Users/franciscome/git/research/takens-rs/datasets/rp/physical/binance/binance_BTC-USDC_ob_sync_20260507_091711.717/physical_w493929_b000000.png
+  [physical_w493929_b000001] N=200   ts=[1778144460000000000..1778144519750000000] → /Users/franciscome/git/research/takens-rs/datasets/rp/physical/binance/binance_BTC-USDC_ob_sync_20260507_091711.717/physical_w493929_b000001.png
+  [physical_w493929_b000002] N=226   ts=[1778144520500000000..1778144580250000000] → /Users/franciscome/git/research/takens-rs/datasets/rp/physical/binance/binance_BTC-USDC_ob_sync_20260507_091711.717/physical_w493929_b000002.png
+  [physical_w493929_b000003] N=218   ts=[1778144581250000000..1778144641000000000] → /Users/franciscome/git/research/takens-rs/datasets/rp/physical/binance/binance_BTC-USDC_ob_sync_20260507_091711.717/physical_w493929_b000003.png
+  [physical_w493929_b000004] N=240   ts=[1778144641250000000..1778144701000000000] → /Users/franciscome/git/research/takens-rs/datasets/rp/physical/binance/binance_BTC-USDC_ob_sync_20260507_091711.717/physical_w493929_b000004.png
+  [physical_w493929_b000005] N=240   ts=[1778144701250000000..1778144761000000000] → /Users/franciscome/git/research/takens-rs/datasets/rp/physical/binance/binance_BTC-USDC_ob_sync_20260507_091711.717/physical_w493929_b000005.png
+  [physical_w493929_b000006] N=240   ts=[1778144761250000000..1778144821000000000] → /Users/franciscome/git/research/takens-rs/datasets/rp/physical/binance/binance_BTC-USDC_ob_sync_20260507_091711.717/physical_w493929_b000006.png
+  [physical_w493929_b000007] N=237   ts=[1778144821250000000..1778144880500000000] → /Users/franciscome/git/research/takens-rs/datasets/rp/physical/binance/binance_BTC-USDC_ob_sync_20260507_091711.717/physical_w493929_b000007.png
+  [physical_w493929_b000008] N=240   ts=[1778144881250000000..1778144941000000000] → /Users/franciscome/git/research/takens-rs/datasets/rp/physical/binance/binance_BTC-USDC_ob_sync_20260507_091711.717/physical_w493929_b000008.png
+  [physical_w493929_b000009] N=240   ts=[1778144941250000000..1778145001000000000] → /Users/franciscome/git/research/takens-rs/datasets/rp/physical/binance/binance_BTC-USDC_ob_sync_20260507_091711.717/physical_w493929_b000009.png
+  [physical_w493929_b000010] N=240   ts=[1778145001250000000..1778145061000000000] → /Users/franciscome/git/research/takens-rs/datasets/rp/physical/binance/binance_BTC-USDC_ob_sync_20260507_091711.717/physical_w493929_b000010.png
+  [physical_w493929_b000011] N=240   ts=[1778145061250000000..1778145121000000000] → /Users/franciscome/git/research/takens-rs/datasets/rp/physical/binance/binance_BTC-USDC_ob_sync_20260507_091711.717/physical_w493929_b000011.png
+  [physical_w493929_b000012] N=240   ts=[1778145121250000000..1778145181000000000] → /Users/franciscome/git/research/takens-rs/datasets/rp/physical/binance/binance_BTC-USDC_ob_sync_20260507_091711.717/physical_w493929_b000012.png
+  [physical_w493929_b000013] N=240   ts=[1778145181250000000..1778145241000000000] → /Users/franciscome/git/research/takens-rs/datasets/rp/physical/binance/binance_BTC-USDC_ob_sync_20260507_091711.717/physical_w493929_b000013.png
+  [physical_w493929_b000014] N=240   ts=[1778145241250000000..1778145301000000000] → /Users/franciscome/git/research/takens-rs/datasets/rp/physical/binance/binance_BTC-USDC_ob_sync_20260507_091711.717/physical_w493929_b000014.png
+  [physical_w493929_b000015] N=240   ts=[1778145301250000000..1778145361000000000] → /Users/franciscome/git/research/takens-rs/datasets/rp/physical/binance/binance_BTC-USDC_ob_sync_20260507_091711.717/physical_w493929_b000015.png
+  [physical_w493929_b000016] N=240   ts=[1778145361250000000..1778145421000000000] → /Users/franciscome/git/research/takens-rs/datasets/rp/physical/binance/binance_BTC-USDC_ob_sync_20260507_091711.717/physical_w493929_b000016.png
+  [physical_w493929_b000017] N=42    ts=[1778145421250000000..1778145431500000000] → /Users/franciscome/git/research/takens-rs/datasets/rp/physical/binance/binance_BTC-USDC_ob_sync_20260507_091711.717/physical_w493929_b000017.png
+
+Done in 0.13s — 76 physical RPs saved to /Users/franciscome/git/research/takens-rs/datasets/rp/physical/binance/binance_BTC-USDC_ob_sync_20260507_091711.717
+
+── exchange: coinbase (5 parquets) ─────────────────
+[6] coinbase/coinbase_BTC-USDC_ob_sync_20260507_041711.738
+[1/5] Ingesting parquet: /Users/franciscome/git/research/takens-rs/datasets/raw/coinbase/orderbooks/coinbase_BTC-USDC_ob_sync_20260507_041711.738.parquet
+      17994 delta batches
+[2/5] Reconstructing book (depth=20)
+      41 valid snapshots
+      3 buckets (physical 60s) — 1 eligible, 2 skipped (min=20 or library floor)
+  [physical_w493923_b000000] N=39    ts=[1778125988250000000..1778126003250000000] [trunc@parquet-boundary] → /Users/franciscome/git/research/takens-rs/datasets/rp/physical/coinbase/coinbase_BTC-USDC_ob_sync_20260507_041711.738/physical_w493923_b000000.png
+
+Done in 0.01s — 1 physical RPs saved to /Users/franciscome/git/research/takens-rs/datasets/rp/physical/coinbase/coinbase_BTC-USDC_ob_sync_20260507_041711.738
+[7] coinbase/coinbase_BTC-USDC_ob_sync_20260507_053211.748
+[1/5] Ingesting parquet: /Users/franciscome/git/research/takens-rs/datasets/raw/coinbase/orderbooks/coinbase_BTC-USDC_ob_sync_20260507_053211.748.parquet
+      18000 delta batches
+[2/5] Reconstructing book (depth=20)
+      0 valid snapshots
+Error: only 0 snapshots survived reconstruction — need >= 2. Try reducing --depth below 20.
+  FAIL (exit=1): /Users/franciscome/git/research/takens-rs/datasets/raw/coinbase/orderbooks/coinbase_BTC-USDC_ob_sync_20260507_053211.748.parquet
+[8] coinbase/coinbase_BTC-USDC_ob_sync_20260507_064711.768
+[1/5] Ingesting parquet: /Users/franciscome/git/research/takens-rs/datasets/raw/coinbase/orderbooks/coinbase_BTC-USDC_ob_sync_20260507_064711.768.parquet
+      18000 delta batches
+[2/5] Reconstructing book (depth=20)
+      13 valid snapshots
+      4 buckets (physical 60s) — 0 eligible, 4 skipped (min=20 or library floor)
+
+Done in 0.01s — 0 physical RPs saved to /Users/franciscome/git/research/takens-rs/datasets/rp/physical/coinbase/coinbase_BTC-USDC_ob_sync_20260507_064711.768
+[9] coinbase/coinbase_BTC-USDC_ob_sync_20260507_080211.581
+[1/5] Ingesting parquet: /Users/franciscome/git/research/takens-rs/datasets/raw/coinbase/orderbooks/coinbase_BTC-USDC_ob_sync_20260507_080211.581.parquet
+      18000 delta batches
+[2/5] Reconstructing book (depth=20)
+      3 valid snapshots
+      2 buckets (physical 60s) — 0 eligible, 2 skipped (min=20 or library floor)
+
+Done in 0.01s — 0 physical RPs saved to /Users/franciscome/git/research/takens-rs/datasets/rp/physical/coinbase/coinbase_BTC-USDC_ob_sync_20260507_080211.581
+[10] coinbase/coinbase_BTC-USDC_ob_sync_20260507_091711.722
+[1/5] Ingesting parquet: /Users/franciscome/git/research/takens-rs/datasets/raw/coinbase/orderbooks/coinbase_BTC-USDC_ob_sync_20260507_091711.722.parquet
+      18000 delta batches
+[2/5] Reconstructing book (depth=20)
+      7 valid snapshots
+      2 buckets (physical 60s) — 0 eligible, 2 skipped (min=20 or library floor)
+
+Done in 0.01s — 0 physical RPs saved to /Users/franciscome/git/research/takens-rs/datasets/rp/physical/coinbase/coinbase_BTC-USDC_ob_sync_20260507_091711.722
+
+── exchange: kraken (5 parquets) ─────────────────
+[11] kraken/kraken_BTC-USDC_ob_sync_20260507_041711.708
+[1/5] Ingesting parquet: /Users/franciscome/git/research/takens-rs/datasets/raw/kraken/orderbooks/kraken_BTC-USDC_ob_sync_20260507_041711.708.parquet
+      17993 delta batches
+[2/5] Reconstructing book (depth=20)
+      3566 valid snapshots
+      22 buckets (physical 60s) — 19 eligible, 3 skipped (min=20 or library floor)
+  [physical_w493923_b000000] N=240   ts=[1778122933500000000..1778122993250000000] → /Users/franciscome/git/research/takens-rs/datasets/rp/physical/kraken/kraken_BTC-USDC_ob_sync_20260507_041711.708/physical_w493923_b000000.png
+  [physical_w493923_b000001] N=240   ts=[1778122993500000000..1778123053250000000] → /Users/franciscome/git/research/takens-rs/datasets/rp/physical/kraken/kraken_BTC-USDC_ob_sync_20260507_041711.708/physical_w493923_b000001.png
+  [physical_w493923_b000002] N=240   ts=[1778123053500000000..1778123113250000000] → /Users/franciscome/git/research/takens-rs/datasets/rp/physical/kraken/kraken_BTC-USDC_ob_sync_20260507_041711.708/physical_w493923_b000002.png
+  [physical_w493923_b000003] N=178   ts=[1778123113500000000..1778123173250000000] → /Users/franciscome/git/research/takens-rs/datasets/rp/physical/kraken/kraken_BTC-USDC_ob_sync_20260507_041711.708/physical_w493923_b000003.png
+  [physical_w493923_b000004] N=195   ts=[1778123173500000000..1778123233250000000] → /Users/franciscome/git/research/takens-rs/datasets/rp/physical/kraken/kraken_BTC-USDC_ob_sync_20260507_041711.708/physical_w493923_b000004.png
+  [physical_w493923_b000005] N=240   ts=[1778123233500000000..1778123293250000000] → /Users/franciscome/git/research/takens-rs/datasets/rp/physical/kraken/kraken_BTC-USDC_ob_sync_20260507_041711.708/physical_w493923_b000005.png
+  [physical_w493923_b000006] N=180   ts=[1778123293500000000..1778123353250000000] → /Users/franciscome/git/research/takens-rs/datasets/rp/physical/kraken/kraken_BTC-USDC_ob_sync_20260507_041711.708/physical_w493923_b000006.png
+  [physical_w493923_b000007] N=240   ts=[1778123354250000000..1778123414000000000] → /Users/franciscome/git/research/takens-rs/datasets/rp/physical/kraken/kraken_BTC-USDC_ob_sync_20260507_041711.708/physical_w493923_b000007.png
+  [physical_w493923_b000008] N=240   ts=[1778123414250000000..1778123474000000000] → /Users/franciscome/git/research/takens-rs/datasets/rp/physical/kraken/kraken_BTC-USDC_ob_sync_20260507_041711.708/physical_w493923_b000008.png
+  [physical_w493923_b000009] N=210   ts=[1778123474250000000..1778123534000000000] → /Users/franciscome/git/research/takens-rs/datasets/rp/physical/kraken/kraken_BTC-USDC_ob_sync_20260507_041711.708/physical_w493923_b000009.png
+  [physical_w493923_b000010] N=141   ts=[1778123534250000000..1778123594000000000] → /Users/franciscome/git/research/takens-rs/datasets/rp/physical/kraken/kraken_BTC-USDC_ob_sync_20260507_041711.708/physical_w493923_b000010.png
+  [physical_w493923_b000011] N=89    ts=[1778123594250000000..1778123653750000000] → /Users/franciscome/git/research/takens-rs/datasets/rp/physical/kraken/kraken_BTC-USDC_ob_sync_20260507_041711.708/physical_w493923_b000011.png
+  [physical_w493923_b000012] N=151   ts=[1778123654750000000..1778123713750000000] → /Users/franciscome/git/research/takens-rs/datasets/rp/physical/kraken/kraken_BTC-USDC_ob_sync_20260507_041711.708/physical_w493923_b000012.png
+  [physical_w493923_b000013] N=232   ts=[1778123715000000000..1778123774750000000] → /Users/franciscome/git/research/takens-rs/datasets/rp/physical/kraken/kraken_BTC-USDC_ob_sync_20260507_041711.708/physical_w493923_b000013.png
+  [physical_w493923_b000014] N=235   ts=[1778123775000000000..1778123834750000000] → /Users/franciscome/git/research/takens-rs/datasets/rp/physical/kraken/kraken_BTC-USDC_ob_sync_20260507_041711.708/physical_w493923_b000014.png
+  [physical_w493923_b000015] N=185   ts=[1778123835000000000..1778123894750000000] → /Users/franciscome/git/research/takens-rs/datasets/rp/physical/kraken/kraken_BTC-USDC_ob_sync_20260507_041711.708/physical_w493923_b000015.png
+  [physical_w493923_b000016] N=123   ts=[1778123895000000000..1778123946000000000] → /Users/franciscome/git/research/takens-rs/datasets/rp/physical/kraken/kraken_BTC-USDC_ob_sync_20260507_041711.708/physical_w493923_b000016.png
+  [physical_w493923_b000017] N=63    ts=[1778123955000000000..1778124014750000000] → /Users/franciscome/git/research/takens-rs/datasets/rp/physical/kraken/kraken_BTC-USDC_ob_sync_20260507_041711.708/physical_w493923_b000017.png
+  [physical_w493923_b000018] N=104   ts=[1778124015000000000..1778124074250000000] → /Users/franciscome/git/research/takens-rs/datasets/rp/physical/kraken/kraken_BTC-USDC_ob_sync_20260507_041711.708/physical_w493923_b000018.png
+
+Done in 0.03s — 19 physical RPs saved to /Users/franciscome/git/research/takens-rs/datasets/rp/physical/kraken/kraken_BTC-USDC_ob_sync_20260507_041711.708
+[12] kraken/kraken_BTC-USDC_ob_sync_20260507_053211.720
+[1/5] Ingesting parquet: /Users/franciscome/git/research/takens-rs/datasets/raw/kraken/orderbooks/kraken_BTC-USDC_ob_sync_20260507_053211.720.parquet
+      18000 delta batches
+[2/5] Reconstructing book (depth=20)
+      0 valid snapshots
+Error: only 0 snapshots survived reconstruction — need >= 2. Try reducing --depth below 20.
+  FAIL (exit=1): /Users/franciscome/git/research/takens-rs/datasets/raw/kraken/orderbooks/kraken_BTC-USDC_ob_sync_20260507_053211.720.parquet
+[13] kraken/kraken_BTC-USDC_ob_sync_20260507_064711.747
+[1/5] Ingesting parquet: /Users/franciscome/git/research/takens-rs/datasets/raw/kraken/orderbooks/kraken_BTC-USDC_ob_sync_20260507_064711.747.parquet
+      18000 delta batches
+[2/5] Reconstructing book (depth=20)
+      0 valid snapshots
+Error: only 0 snapshots survived reconstruction — need >= 2. Try reducing --depth below 20.
+  FAIL (exit=1): /Users/franciscome/git/research/takens-rs/datasets/raw/kraken/orderbooks/kraken_BTC-USDC_ob_sync_20260507_064711.747.parquet
+[14] kraken/kraken_BTC-USDC_ob_sync_20260507_080211.553
+[1/5] Ingesting parquet: /Users/franciscome/git/research/takens-rs/datasets/raw/kraken/orderbooks/kraken_BTC-USDC_ob_sync_20260507_080211.553.parquet
+      18000 delta batches
+[2/5] Reconstructing book (depth=20)
+      3005 valid snapshots
+      18 buckets (physical 60s) — 17 eligible, 1 skipped (min=20 or library floor)
+  [physical_w493927_b000000] N=240   ts=[1778137327750000000..1778137387500000000] → /Users/franciscome/git/research/takens-rs/datasets/rp/physical/kraken/kraken_BTC-USDC_ob_sync_20260507_080211.553/physical_w493927_b000000.png
+  [physical_w493927_b000001] N=240   ts=[1778137387750000000..1778137447500000000] → /Users/franciscome/git/research/takens-rs/datasets/rp/physical/kraken/kraken_BTC-USDC_ob_sync_20260507_080211.553/physical_w493927_b000001.png
+  [physical_w493927_b000002] N=240   ts=[1778137447750000000..1778137507500000000] → /Users/franciscome/git/research/takens-rs/datasets/rp/physical/kraken/kraken_BTC-USDC_ob_sync_20260507_080211.553/physical_w493927_b000002.png
+  [physical_w493927_b000003] N=240   ts=[1778137507750000000..1778137567500000000] → /Users/franciscome/git/research/takens-rs/datasets/rp/physical/kraken/kraken_BTC-USDC_ob_sync_20260507_080211.553/physical_w493927_b000003.png
+  [physical_w493927_b000004] N=240   ts=[1778137567750000000..1778137627500000000] → /Users/franciscome/git/research/takens-rs/datasets/rp/physical/kraken/kraken_BTC-USDC_ob_sync_20260507_080211.553/physical_w493927_b000004.png
+  [physical_w493927_b000005] N=240   ts=[1778137627750000000..1778137687500000000] → /Users/franciscome/git/research/takens-rs/datasets/rp/physical/kraken/kraken_BTC-USDC_ob_sync_20260507_080211.553/physical_w493927_b000005.png
+  [physical_w493927_b000006] N=240   ts=[1778137687750000000..1778137747500000000] → /Users/franciscome/git/research/takens-rs/datasets/rp/physical/kraken/kraken_BTC-USDC_ob_sync_20260507_080211.553/physical_w493927_b000006.png
+  [physical_w493927_b000007] N=238   ts=[1778137747750000000..1778137807500000000] → /Users/franciscome/git/research/takens-rs/datasets/rp/physical/kraken/kraken_BTC-USDC_ob_sync_20260507_080211.553/physical_w493927_b000007.png
+  [physical_w493927_b000008] N=240   ts=[1778137807750000000..1778137867500000000] → /Users/franciscome/git/research/takens-rs/datasets/rp/physical/kraken/kraken_BTC-USDC_ob_sync_20260507_080211.553/physical_w493927_b000008.png
+  [physical_w493927_b000009] N=240   ts=[1778137867750000000..1778137927500000000] → /Users/franciscome/git/research/takens-rs/datasets/rp/physical/kraken/kraken_BTC-USDC_ob_sync_20260507_080211.553/physical_w493927_b000009.png
+  [physical_w493927_b000010] N=167   ts=[1778137927750000000..1778137987500000000] → /Users/franciscome/git/research/takens-rs/datasets/rp/physical/kraken/kraken_BTC-USDC_ob_sync_20260507_080211.553/physical_w493927_b000010.png
+  [physical_w493927_b000011] N=112   ts=[1778137988000000000..1778138046750000000] → /Users/franciscome/git/research/takens-rs/datasets/rp/physical/kraken/kraken_BTC-USDC_ob_sync_20260507_080211.553/physical_w493927_b000011.png
+  [physical_w493927_b000012] N=71    ts=[1778138049000000000..1778138107500000000] → /Users/franciscome/git/research/takens-rs/datasets/rp/physical/kraken/kraken_BTC-USDC_ob_sync_20260507_080211.553/physical_w493927_b000012.png
+  [physical_w493927_b000013] N=25    ts=[1778138112000000000..1778138138000000000] → /Users/franciscome/git/research/takens-rs/datasets/rp/physical/kraken/kraken_BTC-USDC_ob_sync_20260507_080211.553/physical_w493927_b000013.png
+  [physical_w493927_b000015] N=79    ts=[1778140471750000000..1778140531500000000] → /Users/franciscome/git/research/takens-rs/datasets/rp/physical/kraken/kraken_BTC-USDC_ob_sync_20260507_080211.553/physical_w493927_b000015.png
+  [physical_w493927_b000016] N=46    ts=[1778140531750000000..1778140577750000000] [trunc@parquet-boundary] → /Users/franciscome/git/research/takens-rs/datasets/rp/physical/kraken/kraken_BTC-USDC_ob_sync_20260507_080211.553/physical_w493927_b000016.png
+  [physical_w493928_b000000] N=96    ts=[1778140842500000000..1778140884500000000] → /Users/franciscome/git/research/takens-rs/datasets/rp/physical/kraken/kraken_BTC-USDC_ob_sync_20260507_080211.553/physical_w493928_b000000.png
+
+Done in 0.02s — 17 physical RPs saved to /Users/franciscome/git/research/takens-rs/datasets/rp/physical/kraken/kraken_BTC-USDC_ob_sync_20260507_080211.553
+[15] kraken/kraken_BTC-USDC_ob_sync_20260507_091711.695
+[1/5] Ingesting parquet: /Users/franciscome/git/research/takens-rs/datasets/raw/kraken/orderbooks/kraken_BTC-USDC_ob_sync_20260507_091711.695.parquet
+      18000 delta batches
+[2/5] Reconstructing book (depth=20)
+      0 valid snapshots
+Error: only 0 snapshots survived reconstruction — need >= 2. Try reducing --depth below 20.
+  FAIL (exit=1): /Users/franciscome/git/research/takens-rs/datasets/raw/kraken/orderbooks/kraken_BTC-USDC_ob_sync_20260507_091711.695.parquet
+
+== Manifest ==
+clock:                physical
+window-secs:          60
+depth:                20
+alpha:                0.5
+min-window-snapshots: 20
+exchanges:            binance coinbase kraken
+parquets:             15 attempted, 11 succeeded, 4 failed
+output root:          /Users/franciscome/git/research/takens-rs/datasets/rp/physical
+log:                  /Users/franciscome/git/research/takens-rs/datasets/rp/physical/_logs/physical_clock_rps__20260515T074536Z.log
+elapsed:              00:00:01
+
