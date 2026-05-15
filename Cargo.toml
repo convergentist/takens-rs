@@ -28,7 +28,7 @@ include = ["katex-header.html"]
 
 takens_rp = { path = "./takens-rp", version = "0.0.10" }
 takens_rs = { path = "./takens-rs", version = "0.0.10" }
-takens_stats = { path = "./takens-stats", version = "0.1.0" }
+takens_stats = { path = "./takens-stats", version = "0.0.10" }
 
 # --- Outer-project dependencies --- #
 

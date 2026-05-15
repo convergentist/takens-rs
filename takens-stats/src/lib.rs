@@ -1,4 +1,4 @@
-//! Stage-1 statistics for the HFT-RP-WGAN pipeline (NeurIPS 2026).
+//! Stage-1 statistics for the HFT-RP-WGAN pipeline.
 //!
 //! This crate consolidates the three Stationarity-Score components from
 //! `engineering_proposal.md` Part I (Stage 3):

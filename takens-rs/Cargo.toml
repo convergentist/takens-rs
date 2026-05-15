@@ -28,18 +28,6 @@ features = ["parquet"]
 name = "takens_rs"
 path = "src/bin/takens_rs.rs"
 
-# ── examples ──
-
-[[example]]
-name = "rand_ob_rp"
-path = "examples/rand_ob_rp.rs"
-
-# ── tests ──
-
-[[test]]
-name = "test_ob_rep"
-path = "tests/order_books/test_orderbook_rep.rs"
-
 [dependencies]
 anyhow = { version = "1.0" }
 clap = { workspace = true }

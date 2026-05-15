@@ -74,18 +74,13 @@ pub fn combine(
 
 /// Choice of pairwise-distance metric used to build the subspace
 /// distance matrices.
-#[derive(Debug, Clone, Copy, PartialEq, Eq, serde::Serialize, serde::Deserialize)]
+#[derive(Debug, Default, Clone, Copy, PartialEq, Eq, serde::Serialize, serde::Deserialize)]
 pub enum DistanceMetric {
     /// L2 (Euclidean) — the headline metric. Default.
+    #[default]
     Euclidean,
     /// Wasserstein-1 between per-snapshot CDFs (appendix-only).
     WassersteinOne,
-}
-
-impl Default for DistanceMetric {
-    fn default() -> Self {
-        DistanceMetric::Euclidean
-    }
 }
 
 impl DistanceMetric {

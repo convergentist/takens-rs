@@ -86,27 +86,72 @@ The combined distance matrix is normalized to [0, 1] and mapped to an 8-bit gray
 cargo build --release -p takens_rs
 ```
 
+### Bucketing clocks
+
+`takens_rs` exposes **three bucketing criteria** (selected via `--clock`), each producing one RP per bucket. Omitting `--clock` falls back to single-plot mode (the whole stream becomes one RP).
+
+| Clock | Selector | Parameter | Default | Bucket closes when… |
+|-------|----------|-----------|---------|---------------------|
+| Physical | `--clock physical` | `--window-secs <SECS>` | `60` | a snapshot lands ≥ `SECS` after the bucket's first snapshot — so each bucket spans **strictly less than `SECS` seconds, never more** |
+| Event | `--clock event` | `--event-n <N>` | `64` | the bucket has accumulated exactly `N` snapshots |
+| Info-time | `--clock info-time` | `--volume-threshold <V>` | *required* | the cumulative posted-volume change `Σ\|Δ(total_bid_vol + total_ask_vol)\|` over the in-flight bucket reaches `V` (units match the parquet `size` column) |
+
+All bucketed modes additionally honor the upstream parquet **60-minute window boundary** (R4.1): any bucket spanning a parquet-window roll-over is closed early and flagged `truncated_at_window_boundary` in the log output. Buckets with fewer than `--min-window-snapshots` valid snapshots (or below the library's hard floor of 8) are skipped.
+
 ### Single recurrence plot
 
 ```bash
 takens_rs \
-  -i examples/datasets/binance_solusdt_ob_sync_20260320_051158.374.parquet \
+  -i examples/datasets/binance_btcusdc_ob_sync_20260320_051158.374.parquet \
   -o rp.png \
   -k 20 \
   -a 0.5 \
   -n 4000
 ```
 
-### Windowed — one RP per minute
+### Physical clock — one RP per 60-second window
+
+Takes `binance_btcusdc_ob_sync_*.parquet`, slices the snapshot stream into ≤ 60-second buckets (strict: the bucket span is always below 60 s), and emits one RP per bucket. Skips buckets with fewer than 50 valid snapshots, subsamples larger buckets down to 300.
 
 ```bash
 takens_rs \
-  -i examples/datasets/binance_solusdt_ob_sync_20260320_051158.374.parquet \
-  -o windows_60s/ \
+  -i examples/datasets/binance_btcusdc_ob_sync_20260320_051158.374.parquet \
+  -o windows_physical_60s/ \
   -k 20 \
   -a 0.5 \
   -n 300 \
+  --clock physical \
   --window-secs 60 \
+  --min-window-snapshots 50
+```
+
+### Event clock — one RP per N=64 orderbooks
+
+Same dataset, sliced by event count instead of wall-clock time. `--event-n` is the configurable snapshot count per bucket (default `64`); set it to whatever fixed window suits the study (e.g. `--event-n 128`).
+
+```bash
+takens_rs \
+  -i examples/datasets/binance_btcusdc_ob_sync_20260320_051158.374.parquet \
+  -o windows_event_n64/ \
+  -k 20 \
+  -a 0.5 \
+  --clock event \
+  --event-n 64 \
+  --min-window-snapshots 50
+```
+
+### Info-time clock — one RP per posted-volume threshold
+
+Closes a bucket once the cumulative change in posted volume across the orderbook (sum of `|Δ(total_bid_vol + total_ask_vol)|` between consecutive snapshots) reaches `--volume-threshold`. This is the **orderbook-derived** posted-volume clock — it captures liquidity churn, not executed trades. Threshold units match the parquet `size` column; tune so the median bucket duration lands in your target band (Stage-1 target is `[30 s, 120 s]`; see `takens_rp::bucketer::calibrate_info_time_threshold`).
+
+```bash
+takens_rs \
+  -i examples/datasets/binance_btcusdc_ob_sync_20260320_051158.374.parquet \
+  -o windows_info_time/ \
+  -k 20 \
+  -a 0.5 \
+  --clock info-time \
+  --volume-threshold 1500.0 \
   --min-window-snapshots 50
 ```
 
@@ -115,12 +160,19 @@ takens_rs \
 | Flag | Default | Description |
 |------|---------|-------------|
 | `-i, --input` | required | Parquet file with LOB delta stream |
-| `-o, --output` | `<input>.png` | Output path (file for single mode, directory for windowed) |
-| `-k, --depth` | 20 | Price levels per side. Vector dimension is 2k per subspace |
+| `-o, --output` | `<input>.png` (single) / `<input>.<clock>.windows/` (bucketed) | Output path (file for single mode, directory for bucketed) |
+| `-k, --depth` | 25 | Price levels per side. Vector dimension is 2k per subspace |
 | `-a, --alpha` | 0.5 | Subspace weight α ∈ [0, 1] |
 | `-n, --max-snapshots` | unlimited | Subsample cap. Memory is O(N²); N=4000 ≈ 122 MB |
-| `--window-secs` | off | Window duration in seconds. Enables windowed mode |
-| `--min-window-snapshots` | 50 | Drop windows with fewer valid snapshots than this |
+| `--clock` | none (single-plot) | `physical`, `event`, or `info-time` |
+| `--window-secs` | 60 (physical) | Physical-clock window width in seconds |
+| `--event-n` | 64 (event) | Event-clock snapshot count `N` |
+| `--volume-threshold` | required (info-time) | Info-time cumulative posted-volume threshold |
+| `--min-window-snapshots` | 50 | Drop buckets with fewer valid snapshots than this |
+
+For backward compatibility, passing `--window-secs <N>` without `--clock` is interpreted as `--clock physical --window-secs <N>`.
+
+Bucket output filenames follow the pattern `<clock>_w<window>_b<idx>.png`, where `<window>` is the parquet 60-minute window ID and `<idx>` is the bucket index within that window (both reset at every parquet boundary).
 
 ### Expected parquet schema
 
