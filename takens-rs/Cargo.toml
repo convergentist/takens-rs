@@ -28,9 +28,14 @@ features = ["parquet"]
 name = "takens_rs"
 path = "src/bin/takens_rs.rs"
 
+[[bin]]
+name = "takens_consolidate"
+path = "src/bin/takens_consolidate.rs"
+
 [dependencies]
 anyhow = { version = "1.0" }
 clap = { workspace = true }
+serde_json = { workspace = true }
 takens_rp = { workspace = true, features = ["parquet"] }
 
 [dev-dependencies]

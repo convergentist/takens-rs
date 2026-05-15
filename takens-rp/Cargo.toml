@@ -46,12 +46,15 @@ path = "tests/rqa_reference.rs"
 [dependencies]
 anyhow = { version = "1.0" }
 arrow = { version = "57.2", optional = true }
+chrono = { workspace = true, optional = true }
+hex = { workspace = true, optional = true }
 png = { workspace = true }
 nalgebra = { workspace = true }
 ndarray = { workspace = true }
 parquet = { version = "57.2", optional = true }
 rayon = { workspace = true }
 serde = { workspace = true }
+sha2 = { workspace = true, optional = true }
 thiserror = { workspace = true }
 
 [dev-dependencies]
@@ -68,7 +71,7 @@ harness = false
 
 [features]
 default = []
-parquet = ["dep:arrow", "dep:parquet"]
+parquet = ["dep:arrow", "dep:parquet", "dep:sha2", "dep:hex", "dep:chrono"]
 
 [lints.rust]
 trivial_casts = "warn"

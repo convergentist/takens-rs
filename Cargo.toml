@@ -35,10 +35,12 @@ takens_stats = { path = "./takens-stats", version = "0.0.10" }
 atelier_data = { version = "0.0.15", features = ["parquet"] }
 
 # --- General Workspace Dependencies --- #
+chrono = { version = "0.4", default-features = false, features = ["clock", "std"] }
 clap = { version = "4.5", features = ["derive"] }
 criterion = { version = "0.5", features = ["html_reports"] }
 csv = { version = "1.3" }
 futures = { version = "0.3" }
+hex = { version = "0.4" }
 human_bytes = { version = "0.4.1" }
 memuse = { version = "0.2.0" }
 nalgebra = { version = "0.33" }
@@ -52,6 +54,7 @@ reqwest = { version = "0.12", features = ["json"] }
 rust_decimal = { version = "1.34", features = ["serde"] }
 serde = { version = "1.0", features = ["derive"] }
 serde_json = { version = "1.0" }
+sha2 = { version = "0.10" }
 png = { version = "0.18" }
 rayon = { version = "1.10" }
 thiserror = { version = "1.0.64" }

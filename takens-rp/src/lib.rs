@@ -17,6 +17,8 @@
 
 pub mod book;
 pub mod bucketer;
+#[cfg(feature = "parquet")]
+pub mod consolidate;
 pub mod distance;
 pub mod error;
 #[cfg(feature = "parquet")]
