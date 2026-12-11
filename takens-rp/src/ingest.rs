@@ -184,5 +184,234 @@ mod imp {
     }
 }
 
+/// Which timestamp column of the full-snapshot schema drives the clocks.
+#[derive(Debug, Clone, Copy, PartialEq, Eq)]
+pub enum SnapshotTs {
+    /// `source_orderbook_ts_us` (exchange time). Falls back to
+    /// `local_orderbook_ts_us` for rows where the source value is 0.
+    Source,
+    /// `local_orderbook_ts_us` (collector receive time).
+    Local,
+}
+
+/// Counters from [`read_snapshots_dir`], persisted for provenance.
+#[derive(Debug, Clone, Default, PartialEq, Eq)]
+pub struct SnapshotIngestReport {
+    pub files: usize,
+    pub rows: u64,
+    /// Timestamp groups read (one per book state before validation).
+    pub batches: usize,
+    /// Snapshots that passed validation (depth on both sides, uncrossed).
+    pub snapshots: usize,
+    /// Batches rejected (fewer than `depth` levels on a side, or crossed).
+    pub rejected: usize,
+    /// Rows whose source timestamp was 0 and used the local one.
+    pub ts_fallback_local: u64,
+    /// Snapshots whose timestamp is lower than the previous file-order
+    /// snapshot (fixed by the final global sort).
+    pub non_monotone: usize,
+    /// Snapshots sharing a timestamp with the previous one after sorting.
+    pub duplicate_ts: usize,
+}
+
+#[cfg(feature = "parquet")]
+mod snap {
+    use std::path::{Path, PathBuf};
+
+    use arrow::array::{AsArray, RecordBatch};
+    use arrow::datatypes::{Float64Type, UInt64Type};
+    use parquet::arrow::arrow_reader::ParquetRecordBatchReaderBuilder;
+
+    use super::{SnapshotIngestReport, SnapshotTs};
+    use crate::book::snapshot_from_full_batch;
+    use crate::error::{PipelineError, Result};
+    use crate::types::{DeltaBatch, DeltaRow, LobSnapshot, Side};
+
+    fn ingest_err(msg: String) -> PipelineError {
+        PipelineError::Ingest(msg)
+    }
+
+    /// Recursively list `*.parquet` files under `dir`, sorted by path.
+    pub fn discover_parquet_files(dir: &Path) -> Result<Vec<PathBuf>> {
+        let mut out = Vec::new();
+        let mut stack = vec![dir.to_path_buf()];
+        while let Some(d) = stack.pop() {
+            let rd = std::fs::read_dir(&d)
+                .map_err(|e| ingest_err(format!("cannot list {}: {e}", d.display())))?;
+            for entry in rd {
+                let entry = entry.map_err(|e| ingest_err(format!("dir entry: {e}")))?;
+                let p = entry.path();
+                if p.is_dir() {
+                    stack.push(p);
+                } else if p.extension().and_then(|e| e.to_str()) == Some("parquet") {
+                    out.push(p);
+                }
+            }
+        }
+        out.sort();
+        Ok(out)
+    }
+
+    fn parse_side(s: &str) -> Option<Side> {
+        match s.to_ascii_lowercase().as_str() {
+            "bid" | "bids" | "buy" | "b" => Some(Side::Bid),
+            "ask" | "asks" | "sell" | "a" | "s" => Some(Side::Ask),
+            _ => None,
+        }
+    }
+
+    /// Read every parquet file under `dir` written in the
+    /// full-snapshot schema (`orderbook_ts_us`, `side`, `level`, `price`,
+    /// `size`, `source_orderbook_ts_us`, `local_orderbook_ts_us`, ...) and
+    /// return validated, time-sorted [`LobSnapshot`]s truncated to `depth`
+    /// levels per side. Each timestamp group is a full book: no state is
+    /// carried between groups. Timestamps are converted from µs to ns.
+    pub fn read_snapshots_dir(
+        dir: &Path,
+        depth: usize,
+        ts: SnapshotTs,
+    ) -> Result<(Vec<LobSnapshot>, SnapshotIngestReport)> {
+        let files = discover_parquet_files(dir)?;
+        if files.is_empty() {
+            return Err(ingest_err(format!(
+                "no parquet files under {}",
+                dir.display()
+            )));
+        }
+        let mut rep = SnapshotIngestReport {
+            files: files.len(),
+            ..Default::default()
+        };
+        let mut snaps: Vec<LobSnapshot> = Vec::new();
+        let mut last_ts: Option<u64> = None;
+
+        for path in &files {
+            let rows = read_snapshot_rows(path, depth, ts, &mut rep)?;
+            for batch in group(rows) {
+                rep.batches += 1;
+                match snapshot_from_full_batch(&batch, depth) {
+                    Some(s) => {
+                        if let Some(prev) = last_ts {
+                            if s.timestamp_ns < prev {
+                                rep.non_monotone += 1;
+                            }
+                        }
+                        last_ts = Some(s.timestamp_ns);
+                        snaps.push(s);
+                    }
+                    None => rep.rejected += 1,
+                }
+            }
+        }
+
+        snaps.sort_by_key(|s| s.timestamp_ns);
+        rep.duplicate_ts = snaps
+            .windows(2)
+            .filter(|w| w[0].timestamp_ns == w[1].timestamp_ns)
+            .count();
+        rep.snapshots = snaps.len();
+        Ok((snaps, rep))
+    }
+
+    fn read_snapshot_rows(
+        path: &Path,
+        depth: usize,
+        ts: SnapshotTs,
+        rep: &mut SnapshotIngestReport,
+    ) -> Result<Vec<DeltaRow>> {
+        let file = std::fs::File::open(path)
+            .map_err(|e| ingest_err(format!("cannot open {}: {e}", path.display())))?;
+        let reader = ParquetRecordBatchReaderBuilder::try_new(file)
+            .map_err(|e| ingest_err(format!("parquet metadata {}: {e}", path.display())))?
+            .build()
+            .map_err(|e| ingest_err(format!("parquet reader {}: {e}", path.display())))?;
+        let mut out = Vec::new();
+        for b in reader {
+            let b: RecordBatch =
+                b.map_err(|e| ingest_err(format!("reading {}: {e}", path.display())))?;
+            append(&b, path, depth, ts, rep, &mut out)?;
+        }
+        out.sort_by_key(|r| r.timestamp_ns);
+        Ok(out)
+    }
+
+    fn col<'a>(
+        b: &'a RecordBatch,
+        name: &str,
+        path: &Path,
+    ) -> Result<&'a arrow::array::ArrayRef> {
+        b.column_by_name(name).ok_or_else(|| {
+            ingest_err(format!("missing column `{name}` in {}", path.display()))
+        })
+    }
+
+    fn append(
+        b: &RecordBatch,
+        path: &Path,
+        depth: usize,
+        ts: SnapshotTs,
+        rep: &mut SnapshotIngestReport,
+        out: &mut Vec<DeltaRow>,
+    ) -> Result<()> {
+        let src = col(b, "source_orderbook_ts_us", path)?.as_primitive::<UInt64Type>();
+        let loc = col(b, "local_orderbook_ts_us", path)?.as_primitive::<UInt64Type>();
+        let side = col(b, "side", path)?.as_string::<i32>();
+        let level = col(b, "level", path)?.as_primitive::<UInt64Type>();
+        let price = col(b, "price", path)?.as_primitive::<Float64Type>();
+        let size = col(b, "size", path)?.as_primitive::<Float64Type>();
+        for i in 0..b.num_rows() {
+            rep.rows += 1;
+            let lvl = level.value(i) as usize;
+            if lvl >= depth {
+                continue;
+            }
+            let us = match ts {
+                SnapshotTs::Local => loc.value(i),
+                SnapshotTs::Source => {
+                    let v = src.value(i);
+                    if v == 0 {
+                        rep.ts_fallback_local += 1;
+                        loc.value(i)
+                    } else {
+                        v
+                    }
+                }
+            };
+            let sd = parse_side(side.value(i)).ok_or_else(|| {
+                ingest_err(format!(
+                    "unknown side '{}' in {}",
+                    side.value(i),
+                    path.display()
+                ))
+            })?;
+            out.push(DeltaRow {
+                timestamp_ns: us.saturating_mul(1_000),
+                side: sd,
+                level: lvl,
+                price: price.value(i),
+                size: size.value(i),
+            });
+        }
+        Ok(())
+    }
+
+    fn group(rows: Vec<DeltaRow>) -> Vec<DeltaBatch> {
+        let mut out: Vec<DeltaBatch> = Vec::new();
+        for r in rows {
+            match out.last_mut() {
+                Some(b) if b.timestamp_ns == r.timestamp_ns => b.rows.push(r),
+                _ => out.push(DeltaBatch {
+                    timestamp_ns: r.timestamp_ns,
+                    rows: vec![r],
+                }),
+            }
+        }
+        out
+    }
+}
+
+#[cfg(feature = "parquet")]
+pub use snap::{discover_parquet_files, read_snapshots_dir};
+
 #[cfg(feature = "parquet")]
 pub use imp::{read_deltas, read_deltas_with_windows};

@@ -107,12 +107,53 @@ impl BookAccumulator {
 /// and is not crossed.
 pub fn reconstruct(batches: &[DeltaBatch], depth: usize) -> Result<Vec<LobSnapshot>> {
     let mut acc = BookAccumulator::new(depth);
-    let snapshots: Vec<LobSnapshot> = batches
-        .iter()
-        .filter_map(|b| acc.apply(b))
-        .collect();
+    let snapshots: Vec<LobSnapshot> =
+        batches.iter().filter_map(|b| acc.apply(b)).collect();
 
     Ok(snapshots)
+}
+
+// ── Full-snapshot input ────────────────────────────────────────────────────
+
+/// Build one snapshot from a batch that carries a *full* book (every level
+/// of both sides at one timestamp).
+///
+/// Unlike [`reconstruct`], no state carries across batches: a fresh book is
+/// built per batch, so a level missing from this batch is absent from the
+/// snapshot (no stale levels). Rows with `level >= depth` are ignored.
+/// Returns `None` when either side has fewer than `depth` levels or the
+/// book is crossed.
+pub fn snapshot_from_full_batch(batch: &DeltaBatch, depth: usize) -> Option<LobSnapshot> {
+    let mut acc = BookAccumulator::new(depth);
+    let trimmed = DeltaBatch {
+        timestamp_ns: batch.timestamp_ns,
+        rows: batch
+            .rows
+            .iter()
+            .filter(|r| r.level < depth && r.size > 0.0)
+            .cloned()
+            .collect(),
+    };
+    acc.apply(&trimmed)
+}
+
+/// Drop consecutive snapshots whose bid and ask ladders (price and size)
+/// are identical to the previous kept snapshot. Applied before bucketing,
+/// so the event clock counts distinct book states. Returns the kept
+/// snapshots and the number dropped.
+pub fn dedup_consecutive(snapshots: Vec<LobSnapshot>) -> (Vec<LobSnapshot>, usize) {
+    let mut out: Vec<LobSnapshot> = Vec::with_capacity(snapshots.len());
+    let mut dropped = 0usize;
+    for s in snapshots {
+        if let Some(prev) = out.last() {
+            if prev.bids == s.bids && prev.asks == s.asks {
+                dropped += 1;
+                continue;
+            }
+        }
+        out.push(s);
+    }
+    (out, dropped)
 }
 
 // ── Tests ──────────────────────────────────────────────────────────────────
@@ -148,7 +189,10 @@ mod tests {
                 size,
             });
         }
-        DeltaBatch { timestamp_ns: ts, rows }
+        DeltaBatch {
+            timestamp_ns: ts,
+            rows,
+        }
     }
 
     /// Build a minimal valid book with depth=2 on each side.
@@ -169,11 +213,7 @@ mod tests {
     #[test]
     fn insufficient_depth_returns_none() {
         // Only 1 level per side, but depth=2 required
-        let batch = make_batch(
-            1,
-            &[(0, 100.0, 10.0)],
-            &[(0, 101.0, 8.0)],
-        );
+        let batch = make_batch(1, &[(0, 100.0, 10.0)], &[(0, 101.0, 8.0)]);
         let mut acc = BookAccumulator::new(2);
         assert!(acc.apply(&batch).is_none());
     }
@@ -255,11 +295,7 @@ mod tests {
         assert!(acc.apply(&batch1).is_some());
 
         // Remove level 0 bid (size=0) → now only levels 1,2 remain → still valid
-        let batch2 = make_batch(
-            2,
-            &[(0, 100.0, 0.0)],
-            &[],
-        );
+        let batch2 = make_batch(2, &[(0, 100.0, 0.0)], &[]);
         let snap = acc.apply(&batch2);
         assert!(snap.is_some());
         // After removal: bids from levels 1 (99.0) and 2 (98.0)
@@ -326,12 +362,64 @@ mod tests {
         // Provide 4 levels per side, depth=2 → only top 2 used
         let batch = make_batch(
             1,
-            &[(0, 100.0, 10.0), (1, 99.0, 5.0), (2, 98.0, 3.0), (3, 97.0, 1.0)],
-            &[(0, 101.0, 8.0), (1, 102.0, 6.0), (2, 103.0, 4.0), (3, 104.0, 2.0)],
+            &[
+                (0, 100.0, 10.0),
+                (1, 99.0, 5.0),
+                (2, 98.0, 3.0),
+                (3, 97.0, 1.0),
+            ],
+            &[
+                (0, 101.0, 8.0),
+                (1, 102.0, 6.0),
+                (2, 103.0, 4.0),
+                (3, 104.0, 2.0),
+            ],
         );
         let mut acc = BookAccumulator::new(2);
         let snap = acc.apply(&batch).unwrap();
         assert_eq!(snap.bids.len(), 2);
         assert_eq!(snap.asks.len(), 2);
+    }
+
+    #[test]
+    fn full_batch_has_no_stale_levels() {
+        let b1 = make_batch(
+            1,
+            &[(0, 99.0, 1.0), (1, 98.0, 1.0)],
+            &[(0, 101.0, 1.0), (1, 102.0, 1.0)],
+        );
+        // Second batch omits bid level 1: a full-snapshot build must not
+        // carry it over, so depth 2 is not reached on the bid side.
+        let b2 = make_batch(2, &[(0, 99.0, 2.0)], &[(0, 101.0, 1.0), (1, 102.0, 1.0)]);
+        assert!(snapshot_from_full_batch(&b1, 2).is_some());
+        assert!(snapshot_from_full_batch(&b2, 2).is_none());
+    }
+
+    #[test]
+    fn full_batch_ignores_levels_beyond_depth() {
+        let b = make_batch(
+            1,
+            &[(0, 99.0, 1.0), (1, 98.0, 1.0), (2, 97.0, 1.0)],
+            &[(0, 101.0, 1.0), (1, 102.0, 1.0), (2, 103.0, 1.0)],
+        );
+        let s = snapshot_from_full_batch(&b, 2).unwrap();
+        assert_eq!(s.bids.len(), 2);
+        assert_eq!(s.asks.len(), 2);
+    }
+
+    #[test]
+    fn dedup_drops_only_consecutive_identical_books() {
+        let a = make_batch(1, &[(0, 99.0, 1.0)], &[(0, 101.0, 1.0)]);
+        let a2 = make_batch(2, &[(0, 99.0, 1.0)], &[(0, 101.0, 1.0)]);
+        let b = make_batch(3, &[(0, 99.0, 2.0)], &[(0, 101.0, 1.0)]);
+        let a3 = make_batch(4, &[(0, 99.0, 1.0)], &[(0, 101.0, 1.0)]);
+        let snaps: Vec<LobSnapshot> = [a, a2, b, a3]
+            .iter()
+            .map(|x| snapshot_from_full_batch(x, 1).unwrap())
+            .collect();
+        let (kept, dropped) = dedup_consecutive(snaps);
+        assert_eq!(dropped, 1);
+        let ts: Vec<u64> = kept.iter().map(|s| s.timestamp_ns).collect();
+        assert_eq!(ts, vec![1, 3, 4]);
     }
 }

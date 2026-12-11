@@ -281,6 +281,14 @@ mod imp {
         Ok(out)
     }
 
+    /// Public form of the corpus identifier for a set of raw files that are
+    /// read in place (no consolidated parquet), e.g. a directory of
+    /// full-snapshot files. Same definition as the consolidate footer key.
+    pub fn source_corpus_sha256_for_files(paths: &[PathBuf]) -> Result<String> {
+        let shas = hash_source_files(paths)?;
+        Ok(corpus_sha_from_per_file(paths, &shas))
+    }
+
     /// SHA-256 over the sorted `<filename>\t<sha>\n` corpus record.
     fn corpus_sha_from_per_file(paths: &[PathBuf], shas: &[String]) -> String {
         debug_assert_eq!(paths.len(), shas.len());
@@ -657,7 +665,8 @@ mod read {
 
 #[cfg(feature = "parquet")]
 pub use imp::{
-    consolidate, ConsolidateOptions, ConsolidateReport, PROVENANCE_KEYS, PROVENANCE_KEY_PREFIX,
+    consolidate, source_corpus_sha256_for_files, ConsolidateOptions, ConsolidateReport,
+    PROVENANCE_KEYS, PROVENANCE_KEY_PREFIX,
 };
 
 #[cfg(feature = "parquet")]

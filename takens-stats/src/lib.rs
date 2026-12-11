@@ -24,6 +24,6 @@ pub mod spec;
 
 pub use hierarchical::HierarchicalVarianceRatio;
 pub use hill::{HillEstimate, HillError};
-pub use ks::{KsResult, ks_two_sample, sessions_8h_pairs};
+pub use ks::{KsResult, ks_two_sample, session_groups, sessions_8h_pairs};
 pub use score::{RawScalar, StationarityScore, compute_stationarity_score};
 pub use spec::{StationarityScoreSpec, ScoreComponentWeights};

@@ -40,6 +40,11 @@ name = "resample_dp_reference"
 path = "tests/resample_dp_reference.rs"
 
 [[test]]
+name = "snapshot_ingest"
+path = "tests/snapshot_ingest.rs"
+required-features = ["parquet"]
+
+[[test]]
 name = "rqa_reference"
 path = "tests/rqa_reference.rs"
 

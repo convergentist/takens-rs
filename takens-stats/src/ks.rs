@@ -45,12 +45,19 @@ pub struct KsResult {
 /// that wants successive-pair semantics must look at the actual
 /// session ids to detect gaps.
 pub fn sessions_8h_pairs(observations: &[(u64, f64)]) -> Vec<(u64, Vec<f64>)> {
+    session_groups(observations, SESSION_NS)
+}
+
+/// Group `(timestamp_ns, value)` observations into fixed windows of
+/// `window_ns` anchored to the UTC epoch. `session_id = ts / window_ns`.
+pub fn session_groups(observations: &[(u64, f64)], window_ns: u64) -> Vec<(u64, Vec<f64>)> {
+    assert!(window_ns > 0, "window_ns must be > 0");
     if observations.is_empty() {
         return Vec::new();
     }
     let mut out: Vec<(u64, Vec<f64>)> = Vec::new();
     for &(ts, v) in observations {
-        let sid = ts / SESSION_NS;
+        let sid = ts / window_ns;
         match out.last_mut() {
             Some((cur, vals)) if *cur == sid => vals.push(v),
             _ => out.push((sid, vec![v])),
@@ -177,7 +184,18 @@ pub fn ks_session_pair_series(
     bootstrap_b: usize,
     rng_seed: u64,
 ) -> Vec<(u64, u64, KsResult)> {
-    let sessions = sessions_8h_pairs(observations);
+    ks_session_pair_series_with_window(observations, bootstrap_b, rng_seed, SESSION_NS)
+}
+
+/// [`ks_session_pair_series`] with an explicit session window (e.g.
+/// `spec.session_window_ns`).
+pub fn ks_session_pair_series_with_window(
+    observations: &[(u64, f64)],
+    bootstrap_b: usize,
+    rng_seed: u64,
+    window_ns: u64,
+) -> Vec<(u64, u64, KsResult)> {
+    let sessions = session_groups(observations, window_ns);
     if sessions.len() < 2 {
         return Vec::new();
     }
@@ -226,6 +244,16 @@ impl SplitMix64 {
 #[cfg(test)]
 mod tests {
     use super::*;
+
+    #[test]
+    fn session_groups_6h() {
+        let h6 = 6 * 60 * 60 * 1_000_000_000_u64;
+        let obs = vec![(0_u64, 1.0), (h6 - 1, 2.0), (h6, 3.0), (3 * h6, 4.0)];
+        let s = session_groups(&obs, h6);
+        let ids: Vec<u64> = s.iter().map(|x| x.0).collect();
+        assert_eq!(ids, vec![0, 1, 3]);
+        assert_eq!(s[0].1, vec![1.0, 2.0]);
+    }
 
     #[test]
     fn session_ns_constant_is_8_hours() {

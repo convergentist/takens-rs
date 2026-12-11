@@ -27,6 +27,12 @@ use serde::{Deserialize, Serialize};
 /// `stage_one/StationarityScoreSpec_v0_1_0.json`.
 pub const STATIONARITY_SPEC_VERSION: &str = "v0.1.0";
 
+/// Version of the 6-hour-session spec.
+pub const STATIONARITY_SPEC_VERSION_V0_2_0: &str = "v0.2.0";
+
+/// Session window of the v0.2.0 spec: 6 hours.
+pub const SESSION_WINDOW_NS_V0_2_0: u64 = 6 * 60 * 60 * 1_000_000_000;
+
 /// Identifier of the rank-normalisation policy in effect. Bumping this
 /// invalidates prior Stage-1 scores and requires a spec-version bump.
 pub const RANK_NORMALISATION_POLICY: &str = "within_clock_scalar_v1";
@@ -104,6 +110,22 @@ impl StationarityScoreSpec {
         }
     }
 
+    /// v0.2.0: identical to v0.1.0 except 6-hour sessions anchored to the
+    /// UTC epoch (`t mod 6h == 0`).
+    pub fn v0_2_0() -> Self {
+        Self {
+            version: STATIONARITY_SPEC_VERSION_V0_2_0.into(),
+            description:
+                "Stage-1 stationarity score. Components: 0.4·KS + 0.3·hierarchical + \
+                 0.3·Hill, rank-normalised within (clock, scalar). Trading sessions are \
+                 6-hour fixed windows anchored to the UTC epoch. Hill estimator \
+                 k = floor(0.1·n), min N = 200."
+                    .into(),
+            session_window_ns: SESSION_WINDOW_NS_V0_2_0,
+            ..Self::v0_1_0()
+        }
+    }
+
     /// Validate that the spec is internally consistent. Returns the
     /// first violated invariant as an `Err`.
     pub fn validate(&self) -> Result<(), String> {
@@ -143,6 +165,18 @@ impl StationarityScoreSpec {
 #[cfg(test)]
 mod tests {
     use super::*;
+
+    #[test]
+    fn v0_2_0_is_v0_1_0_with_6h_sessions() {
+        let a = StationarityScoreSpec::v0_1_0();
+        let b = StationarityScoreSpec::v0_2_0();
+        b.validate().unwrap();
+        assert_eq!(b.version, "v0.2.0");
+        assert_eq!(b.session_window_ns, 21_600_000_000_000);
+        assert_eq!(a.weights, b.weights);
+        assert_eq!(a.ks_bootstrap_b, b.ks_bootstrap_b);
+        assert_eq!(a.hill_min_n, b.hill_min_n);
+    }
 
     #[test]
     fn v0_1_0_validates() {

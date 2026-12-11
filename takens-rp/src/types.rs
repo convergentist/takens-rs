@@ -249,6 +249,10 @@ impl DistanceMatrix {
         RecurrenceMatrix { n: self.n, data }
     }
 
+    /// ε is the exact, tie-aware quantile of the sorted normalized
+    /// distances (no bisection; `max_iters` unused, `iters_used = 0`).
+    /// The text below describes the former bisection.
+    ///
     /// Locked Stage-2 threshold strategy (`engineering_proposal.md` Part I):
     /// bisect ε on the *normalized* distance matrix until the resulting
     /// recurrence rate is within `tol` of `target_rr`. Returns the
@@ -291,58 +295,50 @@ impl DistanceMatrix {
         assert!(tol > 0.0 && tol.is_finite(), "tol must be > 0");
 
         let dn = self.normalized();
-        let mut lo = 0.0_f64;
-        let mut hi = 1.0_f64.max(2.0 * tol);
-        let mut best_rm = dn.threshold_raw(hi);
-        let mut best_eps = hi;
-        let mut best_rr = best_rm.recurrence_rate();
-        let mut iters_used = 0;
+        let m = dn.data.len();
+        if m == 0 {
+            return ThresholdOutcome {
+                plot: dn.threshold_raw(0.0),
+                achieved_rr: 0.0,
+                epsilon: 0.0,
+                target_rr,
+                converged: false,
+                iters_used: 0,
+            };
+        }
 
-        // Run all `max_iters` bisection steps without early termination.
-        // Early-returning on the first within-tol RR sacrifices optimality:
-        // the *best* RR for this bucket may still be many steps away from
-        // the first acceptable one, and stopping early returns a strictly
-        // worse plateau. Running the full schedule converges `lo` and `hi`
-        // to within `2^-max_iters` of the boundary jump so the post-loop
-        // endpoint sweep can pick the optimum.
-        for i in 0..max_iters {
-            iters_used = i + 1;
-            let mid = 0.5 * (lo + hi);
-            let rm = dn.threshold_raw(mid);
-            let rr = rm.recurrence_rate();
-            if (rr - target_rr).abs() < (best_rr - target_rr).abs() {
-                best_rr = rr;
-                best_eps = mid;
-                best_rm = rm;
-            }
-            // RR is non-decreasing in ε.
-            if rr < target_rr {
-                lo = mid;
+        // Exact quantile threshold (tie-aware). `R = D_norm < ε`, so the
+        // achievable recurrence counts are `#{d < v}` for every distinct
+        // value `v` plus `m` (all recurrent). Sort once and pick the
+        // achievable count closest to `target_rr * m`. Ties are resolved
+        // toward the smaller count (fewer recurrences). `max_iters` is
+        // retained for API compatibility and is unused.
+        let _ = max_iters;
+        let mut sorted = dn.data.clone();
+        sorted.sort_by(|a, b| a.partial_cmp(b).unwrap_or(std::cmp::Ordering::Equal));
+        let target_count = target_rr * m as f64;
+        let k = (target_count.round() as usize).min(m.saturating_sub(1));
+        let v = sorted[k];
+        // count(d < v) and count(d <= v).
+        let lt = sorted.partition_point(|&d| d < v);
+        let le = sorted.partition_point(|&d| d <= v);
+        // ε = v gives `lt` recurrences; ε just above v gives `le`.
+        let eps_le = if le < m {
+            0.5 * (v + sorted[le])
+        } else {
+            v + 1.0
+        };
+        let (count, eps) =
+            if (lt as f64 - target_count).abs() <= (le as f64 - target_count).abs() {
+                (lt, v)
             } else {
-                hi = mid;
-            }
-        }
-
-        // ── Final endpoint sweep ─────────────────────────────────────
-        //
-        // Bisection has narrowed [lo, hi] to a tiny interval around the
-        // boundary jump. The final tested `mid` may have only sampled
-        // one side of that jump, so explicitly evaluate both endpoints
-        // and pick whichever achievable RR is closer to `target_rr`.
-        // Real-data DPs frequently contain cluster structure (many
-        // identical distances), in which case the achievable RR set is
-        // sparse and may not include any value within `tol` of the
-        // target — `converged` will be `false` to signal this without
-        // claiming a worse-than-optimal step.
-        for eps in [lo, hi] {
-            let rm = dn.threshold_raw(eps);
-            let rr = rm.recurrence_rate();
-            if (rr - target_rr).abs() < (best_rr - target_rr).abs() {
-                best_rr = rr;
-                best_eps = eps;
-                best_rm = rm;
-            }
-        }
+                (le, eps_le)
+            };
+        let best_rm = dn.threshold_raw(eps);
+        let best_rr = best_rm.recurrence_rate();
+        debug_assert_eq!(best_rm.recurrence_count(), count);
+        let best_eps = eps;
+        let iters_used = 0;
 
         ThresholdOutcome {
             plot: best_rm,
@@ -425,8 +421,20 @@ mod tests {
         let batch = DeltaBatch {
             timestamp_ns: 42,
             rows: vec![
-                DeltaRow { timestamp_ns: 42, side: Side::Bid, level: 0, price: 99.0, size: 1.0 },
-                DeltaRow { timestamp_ns: 42, side: Side::Ask, level: 0, price: 101.0, size: 2.0 },
+                DeltaRow {
+                    timestamp_ns: 42,
+                    side: Side::Bid,
+                    level: 0,
+                    price: 99.0,
+                    size: 1.0,
+                },
+                DeltaRow {
+                    timestamp_ns: 42,
+                    side: Side::Ask,
+                    level: 0,
+                    price: 101.0,
+                    size: 2.0,
+                },
             ],
         };
         assert_eq!(batch.rows.len(), 2);
@@ -679,7 +687,9 @@ mod tests {
         let mut rng = seed;
         for i in 0..n {
             for j in (i + 1)..n {
-                rng = rng.wrapping_mul(6364136223846793005).wrapping_add(1442695040888963407);
+                rng = rng
+                    .wrapping_mul(6364136223846793005)
+                    .wrapping_add(1442695040888963407);
                 let r = (rng >> 33) as f64 / u32::MAX as f64;
                 let base = (j - i) as f64;
                 dm.set(i, j, base + 0.5 * r);
@@ -855,7 +865,8 @@ mod tests {
         let dm = synthetic_dm(50, 17);
         let out = dm.threshold_to_target_rr(0.05, 1e-3, 30);
         assert!(out.epsilon > 0.0 && out.epsilon < 1.0);
-        assert!(out.iters_used >= 1);
+        // Exact quantile threshold: no bisection iterations.
+        assert_eq!(out.iters_used, 0);
         // Epsilon, when re-applied, reproduces achieved_rr.
         let dn = dm.normalized();
         let rm = dn.threshold_raw(out.epsilon);
