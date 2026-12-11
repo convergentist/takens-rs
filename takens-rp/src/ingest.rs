@@ -205,6 +205,7 @@ pub struct SnapshotIngestReport {
     pub snapshots: usize,
     /// Batches rejected (fewer than `depth` levels on a side, or crossed).
     pub rejected: usize,
+    pub null_rows: usize,
     /// Rows whose source timestamp was 0 and used the local one.
     pub ts_fallback_local: u64,
     /// Snapshots whose timestamp is lower than the previous file-order
@@ -218,8 +219,9 @@ pub struct SnapshotIngestReport {
 mod snap {
     use std::path::{Path, PathBuf};
 
-    use arrow::array::{AsArray, RecordBatch};
-    use arrow::datatypes::{Float64Type, UInt64Type};
+    use arrow::array::{Array, ArrayRef, AsArray, RecordBatch};
+    use arrow::compute::cast;
+    use arrow::datatypes::{DataType, Float64Type, UInt64Type};
     use parquet::arrow::arrow_reader::ParquetRecordBatchReaderBuilder;
 
     use super::{SnapshotIngestReport, SnapshotTs};
@@ -335,14 +337,19 @@ mod snap {
         Ok(out)
     }
 
-    fn col<'a>(
-        b: &'a RecordBatch,
-        name: &str,
-        path: &Path,
-    ) -> Result<&'a arrow::array::ArrayRef> {
-        b.column_by_name(name).ok_or_else(|| {
-            ingest_err(format!("missing column `{name}` in {}", path.display()))
-        })
+    fn col(b: &RecordBatch, name: &str, path: &Path, to: &[DataType]) -> Result<ArrayRef> {
+        let mut a = b
+            .column_by_name(name)
+            .ok_or_else(|| ingest_err(format!("missing column `{name}` in {}", path.display())))?
+            .clone();
+        for dt in to {
+            if a.data_type() != dt {
+                a = cast(&a, dt).map_err(|e| {
+                    ingest_err(format!("column `{name}` in {} as {dt}: {e}", path.display()))
+                })?;
+            }
+        }
+        Ok(a)
     }
 
     fn append(
@@ -353,22 +360,39 @@ mod snap {
         rep: &mut SnapshotIngestReport,
         out: &mut Vec<DeltaRow>,
     ) -> Result<()> {
-        let src = col(b, "source_orderbook_ts_us", path)?.as_primitive::<UInt64Type>();
-        let loc = col(b, "local_orderbook_ts_us", path)?.as_primitive::<UInt64Type>();
-        let side = col(b, "side", path)?.as_string::<i32>();
-        let level = col(b, "level", path)?.as_primitive::<UInt64Type>();
-        let price = col(b, "price", path)?.as_primitive::<Float64Type>();
-        let size = col(b, "size", path)?.as_primitive::<Float64Type>();
+        let int = [DataType::Int64, DataType::UInt64];
+        let src_a = col(b, "source_orderbook_ts_us", path, &int)?;
+        let loc_a = col(b, "local_orderbook_ts_us", path, &int)?;
+        let side_a = col(b, "side", path, &[DataType::Utf8])?;
+        let level_a = col(b, "level", path, &int)?;
+        let price_a = col(b, "price", path, &[DataType::Float64])?;
+        let size_a = col(b, "size", path, &[DataType::Float64])?;
+        let src = src_a.as_primitive::<UInt64Type>();
+        let loc = loc_a.as_primitive::<UInt64Type>();
+        let side = side_a.as_string::<i32>();
+        let level = level_a.as_primitive::<UInt64Type>();
+        let price = price_a.as_primitive::<Float64Type>();
+        let size = size_a.as_primitive::<Float64Type>();
         for i in 0..b.num_rows() {
             rep.rows += 1;
+            if level.is_null(i)
+                || side.is_null(i)
+                || price.is_null(i)
+                || size.is_null(i)
+                || (src.is_null(i) && loc.is_null(i))
+            {
+                rep.null_rows += 1;
+                continue;
+            }
             let lvl = level.value(i) as usize;
             if lvl >= depth {
                 continue;
             }
             let us = match ts {
-                SnapshotTs::Local => loc.value(i),
+                SnapshotTs::Local if !loc.is_null(i) => loc.value(i),
+                SnapshotTs::Local => src.value(i),
                 SnapshotTs::Source => {
-                    let v = src.value(i);
+                    let v = if src.is_null(i) { 0 } else { src.value(i) };
                     if v == 0 {
                         rep.ts_fallback_local += 1;
                         loc.value(i)
